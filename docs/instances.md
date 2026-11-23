@@ -24,7 +24,7 @@ Jobs requiring more memory for the same number of vCPUs are most cost-effective 
 And equally, jobs requiring more vCPUs for the same amount of memory are best run on _compute-optimized_ instances.
 
 {% include h2.html id="types" text="Types" %}
-Sprinters supports 612 different EC2 instance types, across all modern generations of these families,
+Sprinters supports 616 different EC2 instance types, across all modern generations of these families,
 using either **x64** (Intel and AMD) or **arm64** (AWS Graviton) processors.
 
 These instances support between 1 and 384 vCPUs and 0.5 and 3072 GiB of RAM.
@@ -59,7 +59,7 @@ These instances support between 1 and 384 vCPUs and 0.5 and 3072 GiB of RAM.
 | r8id | `r8id.large` , `r8id.xlarge` , `r8id.2xlarge` , `r8id.4xlarge` , `r8id.8xlarge` , `r8id.12xlarge` , `r8id.16xlarge` , `r8id.24xlarge` , `r8id.32xlarge` , `r8id.48xlarge` , `r8id.96xlarge` |
 | r8i-flex | `r8i-flex.large` , `r8i-flex.xlarge` , `r8i-flex.2xlarge` , `r8i-flex.4xlarge` , `r8i-flex.8xlarge` , `r8i-flex.12xlarge` , `r8i-flex.16xlarge` |
 | t3 | `t3.nano` , `t3.micro` , `t3.small` , `t3.medium` , `t3.large` , `t3.xlarge` , `t3.2xlarge` |
-| <nobr>t8i <span class="badge badge-super rounded-pill text-bg-primary">New</span></nobr> | `t8i.nano` , `t8i.micro` , `t8i.small` , `t8i.medium` |
+| t8i | `t8i.nano` , `t8i.micro` , `t8i.small` , `t8i.medium` |
 {: .table #instance-types }
 
 {% include h3.html id="amd" text="x64 (AMD)" %}
@@ -109,9 +109,10 @@ These instances support between 1 and 384 vCPUs and 0.5 and 3072 GiB of RAM.
 | r7gd | `r7gd.medium` , `r7gd.large` , `r7gd.xlarge` , `r7gd.2xlarge` , `r7gd.4xlarge` , `r7gd.8xlarge` , `r7gd.12xlarge` , `r7gd.16xlarge` |
 | r8g | `r8g.medium` , `r8g.large` , `r8g.xlarge` , `r8g.2xlarge` , `r8g.4xlarge` , `r8g.8xlarge` , `r8g.12xlarge` , `r8g.16xlarge` , `r8g.24xlarge` , `r8g.48xlarge` |
 | r8gd | `r8gd.medium` , `r8gd.large` , `r8gd.xlarge` , `r8gd.2xlarge` , `r8gd.4xlarge` , `r8gd.8xlarge` , `r8gd.12xlarge` , `r8gd.16xlarge` , `r8gd.24xlarge` , `r8gd.48xlarge` |
-| <nobr>r9g <span class="badge badge-super rounded-pill text-bg-primary">New</span></nobr> | `r9g.medium` , `r9g.large` , `r9g.xlarge` , `r9g.2xlarge` , `r9g.4xlarge` , `r9g.8xlarge` , `r9g.12xlarge` , `r9g.16xlarge` , `r9g.24xlarge` , `r9g.48xlarge` |
-| <nobr>r9gd <span class="badge badge-super rounded-pill text-bg-primary">New</span></nobr> | `r9gd.medium` , `r9gd.large` , `r9gd.xlarge` , `r9gd.2xlarge` , `r9gd.4xlarge` , `r9gd.8xlarge` , `r9gd.12xlarge` , `r9gd.16xlarge` , `r9gd.24xlarge` , `r9gd.48xlarge` |
+| r9g | `r9g.medium` , `r9g.large` , `r9g.xlarge` , `r9g.2xlarge` , `r9g.4xlarge` , `r9g.8xlarge` , `r9g.12xlarge` , `r9g.16xlarge` , `r9g.24xlarge` , `r9g.48xlarge` |
+| r9gd | `r9gd.medium` , `r9gd.large` , `r9gd.xlarge` , `r9gd.2xlarge` , `r9gd.4xlarge` , `r9gd.8xlarge` , `r9gd.12xlarge` , `r9gd.16xlarge` , `r9gd.24xlarge` , `r9gd.48xlarge` |
 | t4g | `t4g.nano` , `t4g.micro` , `t4g.small` , `t4g.medium` , `t4g.large` , `t4g.xlarge` , `t4g.2xlarge` |
+| <nobr>t9g <span class="badge badge-super rounded-pill text-bg-primary">New</span></nobr> | `t9g.nano` , `t9g.micro` , `t9g.small` , `t9g.medium` |
 {: .table #instance-types }
 
 
@@ -125,7 +126,7 @@ Instances from these families only have access to EBS volumes:
 `c5`, `c5a`, `c6a`, `c6i`, `c6g`, `c7a`, `c7g`, `c7i`, `c7i-flex`, `c8a`, `c8g`, `c8i`, `c8i-flex`, `c9g`,
 `m5`, `m5a`, `m6a`, `m6g`, `m6i`, `m7a`, `m7g`, `m7i`, `m7i-flex`, `m8a`, `m8g`, `m8i`, `m8i-flex`, `m9g`,
 `r5`, `r5a`, `r6a`, `r6g`, `r6i`, `r7a`, `r7g`, `r7i`, `r8a`, `r8g`, `r8i`, `r8i-flex`, `r9g`,
-`t3`, `t3a`, `t4g` and `t8i`.
+`t3`, `t3a`, `t4g`, `t8i` and `t9g`.
 
 {% include h3.html id="ephemeral" text="Ephemeral NVMe" %}
 

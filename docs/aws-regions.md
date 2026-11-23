@@ -3,7 +3,7 @@ layout: docs
 title: "AWS Regions"
 ---
 
-You can choose from 9 different AWS regions across the globe where to launch your [instances](/docs/instances):
+You can choose from 10 different AWS regions across the globe where to launch your [instances](/docs/instances):
 
 | Region | Location |
 +-|-|-+
@@ -161,6 +161,7 @@ Here are the relative prices for the different instance types in each region.
         <button class="nav-link" id="nav-price-r9g-tab" data-bs-toggle="tab" data-bs-target="#nav-price-r9g" type="button" role="tab" aria-controls="nav-price-r9g" aria-selected="false">r9g</button>
         <button class="nav-link" id="nav-price-r9gd-tab" data-bs-toggle="tab" data-bs-target="#nav-price-r9gd" type="button" role="tab" aria-controls="nav-price-r9gd" aria-selected="false">r9gd</button>
         <button class="nav-link" id="nav-price-t4g-tab" data-bs-toggle="tab" data-bs-target="#nav-price-t4g" type="button" role="tab" aria-controls="nav-price-t4g" aria-selected="false">t4g</button>
+        <button class="nav-link" id="nav-price-t9g-tab" data-bs-toggle="tab" data-bs-target="#nav-price-t9g" type="button" role="tab" aria-controls="nav-price-t9g" aria-selected="false">t9g</button>
     </div>
 </nav>    
 <div class="tab-content">
@@ -169,24 +170,25 @@ Here are the relative prices for the different instance types in each region.
     {% include instance-price.html active="false" family="c7g" ap-northeast-1="0.0455" ap-northeast-2="0.0408" ap-south-1="0.02455" ca-central-1="0.03955" eu-central-1="0.04125" eu-west-1="0.03875" eu-west-2="0.04295" me-central-1="0" us-east-1="0.03625" us-west-2="0.03625" %}
     {% include instance-price.html active="false" family="c7gd" ap-northeast-1="0.05765" ap-northeast-2="0.052" ap-south-1="0.0288" ca-central-1="0.0501" eu-central-1="0.05245" eu-west-1="0.0515" eu-west-2="0.05435" me-central-1="0" us-east-1="0.04535" us-west-2="0.04535" %}
     {% include instance-price.html active="false" family="c8g" ap-northeast-1="0.05003" ap-northeast-2="0.04488" ap-south-1="0.02699" ca-central-1="0.04348" eu-central-1="0.04535" eu-west-1="0.04264" eu-west-2="0.04722" me-central-1="0" us-east-1="0.03988" us-west-2="0.03988" %}
-    {% include instance-price.html active="false" family="c8gd" ap-northeast-1="0.06226" ap-northeast-2="0" ap-south-1="0" ca-central-1="0.05409" eu-central-1="0.05665" eu-west-1="0.05562" eu-west-2="0.05868" me-central-1="0" us-east-1="0.04899" us-west-2="0.04899" %}
-    {% include instance-price.html active="false" family="c9g" ap-northeast-1="0.05453" ap-northeast-2="0" ap-south-1="0" ca-central-1="0" eu-central-1="0.04943" eu-west-1="0" eu-west-2="0" me-central-1="0" us-east-1="0.04347" us-west-2="0.04347" %}
-    {% include instance-price.html active="false" family="c9gd" ap-northeast-1="0.06786" ap-northeast-2="0" ap-south-1="0" ca-central-1="0" eu-central-1="0.06175" eu-west-1="0" eu-west-2="0" me-central-1="0" us-east-1="0.0534" us-west-2="0.0534" %}
+    {% include instance-price.html active="false" family="c8gd" ap-northeast-1="0.06226" ap-northeast-2="0.05614" ap-south-1="0.0311" ca-central-1="0.05409" eu-central-1="0.05665" eu-west-1="0.05562" eu-west-2="0.05868" me-central-1="0" us-east-1="0.04899" us-west-2="0.04899" %}
+    {% include instance-price.html active="false" family="c9g" ap-northeast-1="0.05453" ap-northeast-2="0.04892" ap-south-1="0" ca-central-1="0" eu-central-1="0.04943" eu-west-1="0.04648" eu-west-2="0" me-central-1="0" us-east-1="0.04347" us-west-2="0.04347" %}
+    {% include instance-price.html active="false" family="c9gd" ap-northeast-1="0.06786" ap-northeast-2="0.06119" ap-south-1="0" ca-central-1="0" eu-central-1="0.06175" eu-west-1="0.06063" eu-west-2="0" me-central-1="0" us-east-1="0.0534" us-west-2="0.0534" %}
     {% include instance-price.html active="false" family="m6g" ap-northeast-1="0.0495" ap-northeast-2="0.047" ap-south-1="0.0253" ca-central-1="0.0428" eu-central-1="0.046" eu-west-1="0.043" eu-west-2="0.0444" me-central-1="0.0473" us-east-1="0.0385" us-west-2="0.0385" %}
     {% include instance-price.html active="false" family="m6gd" ap-northeast-1="0.0585" ap-northeast-2="0.0556" ap-south-1="0.0302" ca-central-1="0.0504" eu-central-1="0.0545" eu-west-1="0.0504" eu-west-2="0.0524" me-central-1="0.0554" us-east-1="0.0452" us-west-2="0.0452" %}
     {% include instance-price.html active="false" family="m7g" ap-northeast-1="0.0527" ap-northeast-2="0.05015" ap-south-1="0.02915" ca-central-1="0.0455" eu-central-1="0.0489" eu-west-1="0.0455" eu-west-2="0.0472" me-central-1="0.05" us-east-1="0.0408" us-west-2="0.0408" %}
-    {% include instance-price.html active="false" family="m7gd" ap-northeast-1="0.069" ap-northeast-2="0.0657" ap-south-1="0.0355" ca-central-1="0" eu-central-1="0.06425" eu-west-1="0.05955" eu-west-2="0" me-central-1="0.0655" us-east-1="0.0534" us-west-2="0.0534" %}
+    {% include instance-price.html active="false" family="m7gd" ap-northeast-1="0.069" ap-northeast-2="0.0657" ap-south-1="0.0355" ca-central-1="0" eu-central-1="0.06425" eu-west-1="0.05955" eu-west-2="0.0619" me-central-1="0.0655" us-east-1="0.0534" us-west-2="0.0534" %}
     {% include instance-price.html active="true" family="m8g" ap-northeast-1="0.05797" ap-northeast-2="0.05517" ap-south-1="0.03208" ca-central-1="0.05003" eu-central-1="0.05377" eu-west-1="0.05002" eu-west-2="0.0519" me-central-1="0.05502" us-east-1="0.04488" us-west-2="0.04488" %}
     {% include instance-price.html active="false" family="m8gd" ap-northeast-1="0.0745" ap-northeast-2="0" ap-south-1="0.03834" ca-central-1="0.0643" eu-central-1="0.0694" eu-west-1="0.0643" eu-west-2="0.06685" me-central-1="0" us-east-1="0.05766" us-west-2="0.05766" %}
-    {% include instance-price.html active="false" family="m9g" ap-northeast-1="0.06319" ap-northeast-2="0" ap-south-1="0" ca-central-1="0" eu-central-1="0.05861" eu-west-1="0.05452" eu-west-2="0" me-central-1="0" us-east-1="0.04892" us-west-2="0.04892" %}
-    {% include instance-price.html active="false" family="m9gd" ap-northeast-1="0.0812" ap-northeast-2="0" ap-south-1="0" ca-central-1="0" eu-central-1="0.07565" eu-west-1="0.07009" eu-west-2="0" me-central-1="0" us-east-1="0.06285" us-west-2="0.06285" %}
+    {% include instance-price.html active="false" family="m9g" ap-northeast-1="0.06319" ap-northeast-2="0.06014" ap-south-1="0" ca-central-1="0.05453" eu-central-1="0.05861" eu-west-1="0.05452" eu-west-2="0" me-central-1="0" us-east-1="0.04892" us-west-2="0.04892" %}
+    {% include instance-price.html active="false" family="m9gd" ap-northeast-1="0.0812" ap-northeast-2="0.07732" ap-south-1="0" ca-central-1="0" eu-central-1="0.07565" eu-west-1="0.07009" eu-west-2="0" me-central-1="0" us-east-1="0.06285" us-west-2="0.06285" %}
     {% include instance-price.html active="false" family="r6g" ap-northeast-1="0.0608" ap-northeast-2="0.061" ap-south-1="0.0325" ca-central-1="0.0552" eu-central-1="0.0608" eu-west-1="0.0564" eu-west-2="0.0592" me-central-1="0.06205" us-east-1="0.0504" us-west-2="0.0504" %}
     {% include instance-price.html active="false" family="r6gd" ap-northeast-1="0.0695" ap-northeast-2="0.0692" ap-south-1="0.03735" ca-central-1="0.0632" eu-central-1="0.069" eu-west-1="0.064" eu-west-2="0.0676" me-central-1="0" us-east-1="0.0576" us-west-2="0.0576" %}
     {% include instance-price.html active="false" family="r7g" ap-northeast-1="0.0646" ap-northeast-2="0.0646" ap-south-1="0.03755" ca-central-1="0.05865" eu-central-1="0.0646" eu-west-1="0.05995" eu-west-2="0.0629" me-central-1="0.0659" us-east-1="0.05355" us-west-2="0.05355" %}
-    {% include instance-price.html active="false" family="r7gd" ap-northeast-1="0.0822" ap-northeast-2="0.08175" ap-south-1="0.044" ca-central-1="0" eu-central-1="0.08175" eu-west-1="0.0756" eu-west-2="0.07985" me-central-1="0.08315" us-east-1="0.06805" us-west-2="0.06805" %}
+    {% include instance-price.html active="false" family="r7gd" ap-northeast-1="0.0822" ap-northeast-2="0.08175" ap-south-1="0.044" ca-central-1="0.07465" eu-central-1="0.08175" eu-west-1="0.0756" eu-west-2="0.07985" me-central-1="0.08315" us-east-1="0.06805" us-west-2="0.06805" %}
     {% include instance-price.html active="false" family="r8g" ap-northeast-1="0.07106" ap-northeast-2="0.07106" ap-south-1="0.04129" ca-central-1="0.06452" eu-central-1="0.07106" eu-west-1="0.06592" eu-west-2="0.06919" me-central-1="0.07251" us-east-1="0.05891" us-west-2="0.05891" %}
     {% include instance-price.html active="false" family="r8gd" ap-northeast-1="0.08879" ap-northeast-2="0.08831" ap-south-1="0.04752" ca-central-1="0.08062" eu-central-1="0.08828" eu-west-1="0.08165" eu-west-2="0.08624" me-central-1="0" us-east-1="0.07348" us-west-2="0.07348" %}
     {% include instance-price.html active="false" family="r9g" ap-northeast-1="0" ap-northeast-2="0" ap-south-1="0" ca-central-1="0" eu-central-1="0.07746" eu-west-1="0" eu-west-2="0" me-central-1="0" us-east-1="0.06421" us-west-2="0.06421" %}
     {% include instance-price.html active="false" family="r9gd" ap-northeast-1="0" ap-northeast-2="0" ap-south-1="0" ca-central-1="0" eu-central-1="0.09623" eu-west-1="0" eu-west-2="0" me-central-1="0" us-east-1="0.08009" us-west-2="0.08009" %}
     {% include instance-price.html active="false" family="t4g" ap-northeast-1="0.0432" ap-northeast-2="0.0416" ap-south-1="0.0224" ca-central-1="0.0368" eu-central-1="0.0384" eu-west-1="0.0368" eu-west-2="0.0376" me-central-1="0.0408" us-east-1="0.0336" us-west-2="0.0336" %}
+    {% include instance-price.html active="false" family="t9g" ap-northeast-1="0.026785" ap-northeast-2="0" ap-south-1="0" ca-central-1="0.022815" eu-central-1="0.02381" eu-west-1="0" eu-west-2="0" me-central-1="0" us-east-1="0.02083" us-west-2="0.02083" %}
 </div>
