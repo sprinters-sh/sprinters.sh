@@ -1,3 +1,9 @@
+- date: "2026-12-01"
+  title: "Notifications for additional recipients"
+  href: "/docs/notifications#additional-recipients"
+  image: "/assets/new/2026-12-01-additional-recipients.png"
+  details: "You can now invite email addresses outside your GitHub organization, such as your accounting team or on-call mailing list, to receive your organization's billing alerts or configuration errors."
+
 - date: "2026-11-23"
   title: "AWS <code>t9g</code> instance support"
   href: "/docs/instances#types"
