@@ -95,17 +95,23 @@ pre.highlight {
 
 h2[id]:hover, h3[id]:hover, h4[id]:hover {
     cursor: pointer;
-    position: relative;
     text-decoration: none;
 }
 
-h2[id]:hover::after, h3[id]:hover::after, h4[id]:hover::after {
-    position: absolute;
-    top: 0;
-    left: -2rem;
-    content: " \f470";
+/* Inline with zero net width: hugs the start of the text whether left-aligned or centered.
+   Always rendered (hidden until hover) so hovering never changes the layout. */
+h2[id]::before, h3[id]::before, h4[id]::before {
+    display: inline-block;
+    width: 2rem;
+    margin-left: -2rem;
+    content: "\f470";
     /*noinspection CssNoGenericFontName*/
     font-family: bootstrap-icons !important;
+    visibility: hidden;
+}
+
+h2[id]:hover::before, h3[id]:hover::before, h4[id]:hover::before {
+    visibility: visible;
 }
 
 .sidebar .nav-item > a:not(.active):hover {

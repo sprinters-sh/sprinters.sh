@@ -126,7 +126,7 @@ function initTooltips() {
 }
 
 document.addEventListener("DOMContentLoaded", function () {
-    document.querySelectorAll('h2[id],h3[id]').forEach(function(link) {
+    document.querySelectorAll('h2[id],h3[id],h4[id]').forEach(function(link) {
         link.addEventListener('click', function() {
             window.location.hash = `#${(this.getAttribute('id'))}`;
         });
