@@ -29,7 +29,7 @@ title: "Pricing"
                     <li><i class="bi bi-check-lg text-success-emphasis"></i> Unlimited concurrency</li>
                     <li><i class="bi bi-check-lg text-success-emphasis"></i> 100% <a href="/docs/images">GitHub-compatible</a> runners</li>
                     <li><i class="bi bi-check-lg text-success-emphasis"></i> Fast-booting <a href="/docs/images">slim</a> and <a href="/docs/images">minimal</a> images</li>
-                    <li><i class="bi bi-check-lg text-success-emphasis"></i> 10 <a href="/docs/label#placement">AWS regions</a> in us, eu, ca, me and ap</li>
+                    <li><i class="bi bi-check-lg text-success-emphasis"></i> {{ site.data["aws-regions"].size }} <a href="/docs/label#placement">AWS regions</a> in the Americas, Europe, the Middle East, Africa and Asia Pacific</li>
                     <li><i class="bi bi-check-lg text-success-emphasis"></i> <a href="/docs/label#spot">Spot</a> instances for maximum savings</li>
                     <li><i class="bi bi-check-lg text-success-emphasis"></i> Security <a href="/docs/security">taken seriously</a></li>
                     <li class="text-center mb-1 mt-4 fw-bold lh-base text-warning-emphasis fs-5">You provide</li>
@@ -62,7 +62,8 @@ title: "Pricing"
 
         <h4 id="faq-aws-charges" class="text-info-emphasis mt-5">Does AWS charge me for the runner instances?</h4>
         <p>Yes. Sprinters launches runner instances in your AWS account. AWS charges you for compute, storage and
-            bandwidth costs while the instances are running.</p>
+            bandwidth costs while the instances are running, as well as for storing the
+            <a href="/docs/images#storage">copies of the images</a> your jobs use and transferring them between regions.</p>
 
         <h4 id="faq-reserved" class="text-info-emphasis mt-5">Does Sprinters work with reserved instances?</h4>
         <p>Yes. Sprinters launches instances in your AWS account. Select the instance type and subnet in the AZs of your

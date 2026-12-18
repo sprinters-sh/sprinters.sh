@@ -8,7 +8,7 @@
 
 <tr>
     <td style="width: 120px" class="fw-bold {% if is_lowest %}text-light{% else %}text-body-secondary{% endif %}">{{ include.region }}</td>
-    {% if include.price == "0" %}
+    {% if include.price == 0 %}
         <td colspan="2" class="text-body-tertiary fst-italic">not available in region</td>
     {% else %}
         <td style="width: 60px" class="{% if is_lowest %}text-success-emphasis{% else %}text-body-tertiary{% endif %}">{% if is_lowest %}best{% else %}+{{ percentage_lowest }}%{% endif %}</td>

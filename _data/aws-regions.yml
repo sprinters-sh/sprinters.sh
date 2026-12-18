@@ -1,0 +1,97 @@
+# The AWS regions Sprinters runs jobs in, in the order of AwsRegion (infrastructurex),
+# new: added recently, shown with a New badge
+- id: "af-south-1"
+  location: "Cape Town"
+  new: true
+- id: "ap-east-1"
+  location: "Hong Kong"
+  new: true
+- id: "ap-east-2"
+  location: "Taipei"
+  new: true
+- id: "ap-northeast-1"
+  location: "Tokyo"
+- id: "ap-northeast-2"
+  location: "Seoul"
+- id: "ap-northeast-3"
+  location: "Osaka"
+  new: true
+- id: "ap-south-1"
+  location: "Mumbai"
+- id: "ap-south-2"
+  location: "Hyderabad"
+  new: true
+- id: "ap-southeast-1"
+  location: "Singapore"
+  new: true
+- id: "ap-southeast-2"
+  location: "Sydney"
+  new: true
+- id: "ap-southeast-3"
+  location: "Jakarta"
+  new: true
+- id: "ap-southeast-4"
+  location: "Melbourne"
+  new: true
+- id: "ap-southeast-5"
+  location: "Thailand"
+  new: true
+- id: "ap-southeast-6"
+  location: "New Zealand"
+  new: true
+- id: "ap-southeast-7"
+  location: "Vietnam"
+  new: true
+- id: "ca-central-1"
+  location: "Canada Central"
+- id: "ca-west-1"
+  location: "Canada West"
+  new: true
+- id: "eu-central-1"
+  location: "Frankfurt"
+- id: "eu-central-2"
+  location: "Zurich"
+  new: true
+- id: "eu-north-1"
+  location: "Stockholm"
+  new: true
+- id: "eu-south-1"
+  location: "Milan"
+  new: true
+- id: "eu-south-2"
+  location: "Spain"
+  new: true
+- id: "eu-west-1"
+  location: "Ireland"
+- id: "eu-west-2"
+  location: "London"
+- id: "eu-west-3"
+  location: "Paris"
+  new: true
+- id: "il-central-1"
+  location: "Israel"
+  new: true
+- id: "me-central-1"
+  location: "UAE"
+- id: "me-south-1"
+  location: "Bahrain"
+  new: true
+- id: "mx-central-1"
+  location: "Mexico"
+  new: true
+- id: "sa-east-1"
+  location: "São Paulo"
+  new: true
+- id: "sa-west-1"
+  location: "Chile"
+  new: true
+- id: "us-east-1"
+  location: "N. Virginia"
+- id: "us-east-2"
+  location: "Ohio"
+  new: true
+- id: "us-west-1"
+  location: "N. California"
+  new: true
+- id: "us-west-2"
+  location: "Oregon"

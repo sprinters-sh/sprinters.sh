@@ -20,8 +20,8 @@ To be able to operate, Sprinters needs to [access to your GitHub account and you
 Sprinters strictly adheres to the principle of **data austerity** and only stores the absolute minimum amount of data necessary to operate.
 
 This includes:
-- the history of the jobs you ran with Sprinters in order to display them in the Sprinters Console
-- the number of vCPU minutes you used for each job and how many are left in your account
+- the history of the jobs you ran with Sprinters in order to display them in the Sprinters Console and calculate savings
+- the number of credits you used for each job and how many are left in your account
 
 All data stored by Sprinters is **encrypted at rest**. All data transferred by Sprinters is **encrypted in transit**.
 
@@ -121,12 +121,20 @@ Sprinters strictly adheres to the principle of **least-privilege** and only requ
         </thead>
         <tbody>
         <tr>
+            <td><code>ec2:CopyImage</code></td>
+            <td><a href="/docs/images#storage">Copy the Sprinters images</a> into your account's regions where you choose to launch runners</td>
+        </tr>
+        <tr>
+            <td><code>ec2:DescribeImages</code></td>
+            <td>Locate existing Sprinters images in your account</td>
+        </tr>
+        <tr>
             <td><code>ec2:RunInstances</code></td>
             <td>Launch ephemeral EC2 instances for your runners</td>
         </tr>
         <tr>
             <td><code>ec2:CreateTags</code></td>
-            <td>Tag those EC2 instances as runners</td>
+            <td>Tag Sprinters images and runner EC2 instances on creation as being used by Sprinters</td>
         </tr>
         <tr>
             <td><code>ec2:DescribeInstances</code></td>
@@ -137,16 +145,24 @@ Sprinters strictly adheres to the principle of **least-privilege** and only requ
             <td>Optimize boot speed of runner EC2 instances</td>
         </tr>
         <tr>
-            <td><code>ec2:TerminateInstances</code></td>
-            <td>Clean up runner EC2 instances in case they fail to gracefully shut down</td>
-        </tr>
-        <tr>
             <td><code>ec2:DescribeSpotPriceHistory</code></td>
             <td>Automatically select cheapest availability zone for spot instances and calculate savings</td>
         </tr>
         <tr>
+            <td><code>ec2:TerminateInstances</code></td>
+            <td>Clean up runner EC2 instances in case they fail to gracefully shut down</td>
+        </tr>
+        <tr>
+            <td><code>ec2:DeregisterImage</code></td>
+            <td>Remove outdated and unused Sprinters images</td>
+        </tr>
+        <tr>
+            <td><code>ec2:DeleteSnapshot</code></td>
+            <td>Remove outdated and unused Sprinters images</td>
+        </tr>
+        <tr>
             <td><code>iam:PassRole</code></td>
-            <td>Enable EC2 instances to use IAM instance profiles</td>
+            <td>Enable runner EC2 instances to use IAM instance profiles</td>
         </tr>
         </tbody>
     </table>
@@ -155,7 +171,7 @@ Sprinters strictly adheres to the principle of **least-privilege** and only requ
 Sprinters has:
 - **no login access to your EC2 instances**
 - **no access to the contents of your EBS volumes**
-- **no access to your EBS snapshots**
+- **no access to the contents of your EBS snapshots**
 
 {% include h4.html id="aws-data" text="Data in motion" %}
 Communication between Sprinters and AWS is fully encrypted with TLS 1.3.

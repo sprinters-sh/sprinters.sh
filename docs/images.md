@@ -179,7 +179,7 @@ In every [supported AWS region](/docs/label#placement), Sprinters offers the fol
     </table>
 </div>
 
-{% include h2.html text="Updates" %}
+{% include h2.html id="updates" text="Updates" %}
 
 All images are updated as soon as GitHub updates its images for GitHub-hosted runners. This usually happens every week or two.
 
@@ -194,3 +194,76 @@ To use a different image, simply [append its name to the label](/docs/label#imag
 </div>
 
 This job will now use the `ubuntu-24.04-minimal` image.
+
+{% include h2.html id="storage" text="AMIs and Storage" %}
+
+Runner images are regular private AMIs. Sprinters copies them into your AWS account and tags them with `sprinters:sprinters` = `true`.
+AWS bills your account for their EBS snapshot storage and for the transfer between regions, just like for any other AMI.
+
+The runner images are copied as-needed when jobs request them in specific regions,
+directly into each region your jobs run in.
+
+The first time a specific runner image is required in a region, the requesting job waits and Sprinters triggers an image copy.
+Once the copy completes (usually within 2-5 minutes) the job begins executing automatically. Subsequent job launches in
+that region execute immediately.  
+
+If a newer version of an image is available when a job launches, Sprinters executes the job immediately using the existing version.
+In parallel, it also starts a background copy of the newer image version to your region.
+The next job run there will then automatically pick it up.
+
+{% include h3.html id="housekeeping" text="Housekeeping" %}
+Sprinters automatically removes:
+- older copies, half an hour after a newer copy of the same image is started
+- copies no job was launched from for 30 days
+- all copies, once you uninstall Sprinters (as long as its CloudFormation stack is still there)
+
+{% include h3.html id="copies-cost" text="Cost" %}
+
+AWS bills the storage of a copy for the data it contains, not for the size of its disk, and the transfer of each new
+version of an image into each region it is used in. Estimates per image and region, at AWS's prices as of December 2026:
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+        <tr class="table-active">
+            <th>Variant</th>
+            <th>Data</th>
+            <th>Storage</th>
+            <th>Transfer per new version</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Minimal</td>
+            <td>0.5-0.6 GB</td>
+            <td>~$0.03 / month</td>
+            <td>~$0.01</td>
+        </tr>
+        <tr>
+            <td>Full (arm64)</td>
+            <td>~10 GB</td>
+            <td>~$0.50 / month</td>
+            <td>~$0.20</td>
+        </tr>
+        <tr>
+            <td>Full (x64)</td>
+            <td>~15 GB</td>
+            <td>~$0.75 / month</td>
+            <td>~$0.30</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+{% include h3.html id="copies-cleanup" text="Removing copies yourself" %}
+
+Once you delete the Sprinters CloudFormation stack, Sprinters can no longer access your account to remove its copies.
+To remove them yourself, deregister the AMIs tagged with `sprinters:sprinters` = `true` in each region, together with
+their snapshots, e.g. with the AWS CLI:
+
+<div class="alert alert-info font-monospace p-0 mb-3 position-relative" role="alert">
+    <pre class="mb-0 p-2 fs-7">aws ec2 describe-images --owners self --region us-east-1 \
+    --filters Name=tag:sprinters:sprinters,Values=true \
+    --query 'Images[].ImageId' --output text \
+  | xargs -n 1 aws ec2 deregister-image --delete-associated-snapshots --region us-east-1 --image-id</pre>
+</div>
