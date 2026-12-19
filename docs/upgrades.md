@@ -46,6 +46,6 @@ as-needed directly into the desired region of your AWS account. For this [new pe
 Without the permissions to copy the runner images into your
 account, jobs keep using the public Sprinters images in the regions that have them, and fail in the others, with an error in the
 [Sprinters Console](https://console.sprinters.sh) asking you to update the stack. The public images will be removed on
-**March 1, 2027**: from then on, jobs fail in every region until you update. From January 1, 2027, jobs still using the
+**2027-03-01**: from then on, jobs fail in every region until you update. From 2027-01-01, jobs still using the
 public images get a warning in the Sprinters Console, and we email you about it every week in January and every day in
 February.
