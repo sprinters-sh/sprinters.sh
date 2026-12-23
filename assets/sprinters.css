@@ -173,7 +173,7 @@ img {
     }
 }
 
-#instance-types {
+.instance-types {
     word-break: keep-all;
 }
 
@@ -235,4 +235,116 @@ img {
 .badge-super {
     vertical-align: super;
     font-size: calc(var(--bs-badge-font-size) * 0.8);
+}
+
+.instance-family {
+    cursor: pointer;
+}
+
+.instance-family-chevron {
+    display: inline-block;
+    transition: transform .15s ease-in-out;
+}
+
+.instance-family:not(.collapsed) .instance-family-chevron {
+    transform: rotate(90deg);
+}
+
+.instance-sizes > td {
+    border-bottom-width: 0;
+}
+
+.instance-sizes-panel {
+    background-color: var(--bs-tertiary-bg);
+    border-left: 3px solid;
+}
+
+/* The colour of the family's name, so that its sizes read as part of it */
+.instance-accent-c {
+    border-left-color: var(--bs-info-text-emphasis);
+}
+
+.instance-accent-m {
+    border-left-color: var(--bs-success-text-emphasis);
+}
+
+.instance-accent-r {
+    border-left-color: var(--bs-warning-text-emphasis);
+}
+
+.instance-accent-t {
+    border-left-color: var(--bs-secondary-text-emphasis);
+}
+
+.instance-sizes-panel .table {
+    --bs-table-bg: transparent;
+}
+
+/* Table rows can't animate their height: Bootstrap's transition would only hold the row unchanged for its duration */
+.instance-sizes.collapsing {
+    transition: none;
+}
+
+/* The type of a family (its letter), shown as the background of its name, with a dot in the filters as the legend */
+.instance-category-c {
+    color: var(--bs-info-text-emphasis);
+    background-color: var(--bs-info-bg-subtle);
+}
+
+.instance-category-m {
+    color: var(--bs-success-text-emphasis);
+    background-color: var(--bs-success-bg-subtle);
+}
+
+.instance-category-r {
+    color: var(--bs-warning-text-emphasis);
+    background-color: var(--bs-warning-bg-subtle);
+}
+
+.instance-category-t {
+    color: var(--bs-secondary-text-emphasis);
+    background-color: var(--bs-secondary-bg-subtle);
+}
+
+.instance-category-dot {
+    display: inline-block;
+    width: .6rem;
+    height: .6rem;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.instance-family-name {
+    font-family: var(--bs-font-monospace);
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: var(--bs-border-radius);
+    padding: .1rem .45rem;
+}
+
+.instance-sort {
+    all: unset;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.instance-sort:focus-visible {
+    outline: 2px solid var(--bs-info);
+    outline-offset: 2px;
+}
+
+/* Bootstrap paints table cells with an inset shadow of --bs-table-bg-state */
+.instance-family:hover > * {
+    --bs-table-bg-state: rgba(var(--bs-emphasis-color-rgb), .05);
+}
+
+.instance-family:hover .instance-family-chevron {
+    color: var(--bs-emphasis-color) !important;
+}
+
+
+.instance-max {
+    color: var(--bs-secondary-color);
+    font-size: .7rem;
+    font-weight: 500;
 }

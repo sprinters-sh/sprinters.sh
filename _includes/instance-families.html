@@ -1,0 +1,140 @@
+{% comment %}All instance families, from _data/instance-families.yml, each with a collapsed table of its sizes.
+Filtered and sorted client-side by initInstanceFamilies in sprinters.js.{% endcomment %}
+{%- assign families = site.data["instance-families"] | sort: "family" -%}
+<form class="instance-filters row g-2 align-items-center mb-3" onsubmit="return false">
+    <div class="col-12 col-md-4">
+        <input type="search" class="form-control form-control-sm" name="family" placeholder="Search, e.g. m8 or 2xlarge (press /)" aria-label="Search families and instance types">
+    </div>
+    <div class="col-auto">
+        <div class="btn-group btn-group-sm" role="group" aria-label="Type">
+            {%- assign categories = "c:Compute,m:General,r:Memory,t:Burstable" | split: "," -%}
+            {%- for c in categories -%}
+            {%- assign kv = c | split: ":" %}
+            <input type="checkbox" class="btn-check" name="category" value="{{ kv[0] }}" id="filter-category-{{ kv[0] }}" autocomplete="off">
+            <label class="btn btn-outline-secondary" for="filter-category-{{ kv[0] }}"><span class="instance-category-dot instance-category-{{ kv[0] }} me-1"></span>{{ kv[1] }}</label>
+            {%- endfor %}
+        </div>
+    </div>
+    <div class="col-auto">
+        <div class="btn-group btn-group-sm" role="group" aria-label="CPU">
+            {%- assign vendors = "intel:Intel,amd:AMD,graviton:Graviton" | split: "," -%}
+            {%- for v in vendors -%}
+            {%- assign kv = v | split: ":" %}
+            <input type="checkbox" class="btn-check" name="vendor" value="{{ kv[0] }}" id="filter-vendor-{{ kv[0] }}" autocomplete="off">
+            <label class="btn btn-outline-secondary" for="filter-vendor-{{ kv[0] }}">{{ kv[1] }}</label>
+            {%- endfor %}
+        </div>
+    </div>
+    {%- assign vcpu_options = "" | split: "" -%}
+    {%- assign ram_options = "" | split: "" -%}
+    {%- assign nvme_options = "" | split: "" -%}
+    {%- for f in families -%}{%- for s in f.sizes -%}
+    {%- assign vcpu_options = vcpu_options | push: s.vcpus -%}
+    {%- assign ram_options = ram_options | push: s.ram -%}
+    {%- if s.nvme -%}{%- assign nvme_options = nvme_options | push: s.nvme -%}{%- endif -%}
+    {%- endfor -%}{%- endfor -%}
+    {%- assign vcpu_options = vcpu_options | uniq | sort -%}
+    {%- assign ram_options = ram_options | uniq | sort -%}
+    {%- assign nvme_options = nvme_options | uniq | sort %}
+    <div class="col-auto">
+        <div class="input-group input-group-sm">
+            <label class="input-group-text" for="filter-vcpus">vCPUs ≥</label>
+            <select class="form-select" name="vcpus" id="filter-vcpus">
+                <option value="">Any</option>
+                {%- for v in vcpu_options %}
+                <option value="{{ v }}">{{ v }}</option>
+                {%- endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="col-auto">
+        <div class="input-group input-group-sm">
+            <label class="input-group-text" for="filter-ram">RAM (GiB) ≥</label>
+            <select class="form-select" name="ram" id="filter-ram">
+                <option value="">Any</option>
+                {%- for r in ram_options %}
+                <option value="{{ r }}">{{ r }}</option>
+                {%- endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="col-auto">
+        <div class="input-group input-group-sm">
+            <label class="input-group-text" for="filter-nvme">NVMe (GiB) ≥</label>
+            <select class="form-select" name="nvme" id="filter-nvme">
+                <option value="">Any</option>
+                {%- for n in nvme_options %}
+                <option value="{{ n }}">{{ n }}</option>
+                {%- endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="col-auto">
+        <div class="form-check form-switch mb-0">
+            <input class="form-check-input" type="checkbox" role="switch" name="kvm" id="filter-kvm">
+            <label class="form-check-label" for="filter-kvm">KVM</label>
+        </div>
+    </div>
+    <div class="col-auto text-secondary fs-7">
+        <span class="instance-filter-count"></span>
+        <a href="#types" class="instance-filter-reset ms-2 d-none">Reset</a>
+    </div>
+</form>
+<div class="table-responsive">
+    <table class="table instance-types">
+        <thead>
+        <tr>
+            <th><button type="button" class="instance-sort" data-sort="family">Family <i class="bi"></i></button></th>
+            <th><button type="button" class="instance-sort" data-sort="vendor">CPU <i class="bi"></i></button></th>
+            <th class="text-end"><button type="button" class="instance-sort" data-sort="vcpus"><span class="instance-max">max</span> vCPUs <i class="bi"></i></button></th>
+            <th class="text-end"><button type="button" class="instance-sort" data-sort="ram"><span class="instance-max">max</span> RAM (GiB) <i class="bi"></i></button></th>
+            <th class="text-end text-nowrap"><button type="button" class="instance-sort" data-sort="nvme" title="The local disk Sprinters uses as temp storage"><span class="instance-max">max</span> NVMe (GiB) <i class="bi"></i></button></th>
+            <th class="text-center text-nowrap"><button type="button" class="instance-sort" data-sort="kvm">KVM <i class="bi"></i></button></th>
+        </tr>
+        </thead>
+        <tbody>
+        {%- for f in families -%}
+        {%- assign nvme = f.sizes | map: "nvme" | sort -%}
+        <tr class="instance-family collapsed" data-bs-toggle="collapse" data-bs-target="#sizes-{{ f.family }}" aria-expanded="false" aria-controls="sizes-{{ f.family }}" role="button"
+            data-family="{{ f.family }}" data-category="{{ f.category }}" data-vendor="{{ f.vendor }}" data-vcpus="{{ f.vcpus[1] }}" data-ram="{{ f.ram[1] }}" data-nvme="{% if f.nvme %}{{ nvme.last }}{% else %}0{% endif %}" data-kvm="{{ f.kvm }}">
+            <td class="text-nowrap"><i class="bi bi-chevron-right instance-family-chevron text-secondary me-1"></i>{% case f.category %}{% when "c" %}{% assign category = "Compute-optimized" %}{% when "m" %}{% assign category = "General-purpose" %}{% when "r" %}{% assign category = "Memory-optimized" %}{% when "t" %}{% assign category = "Burstable" %}{% endcase -%}
+                <span class="instance-family-name instance-category-{{ f.category }}" title="{{ category }}">{{ f.family }}</span>{% if f.added %} {% include new.html since=f.added %}{% endif %}</td>
+            <td class="text-nowrap">{% case f.vendor %}{% when "intel" %}Intel <span class="text-secondary">x64</span>{% when "amd" %}AMD <span class="text-secondary">x64</span>{% when "graviton" %}Graviton <span class="text-secondary">arm64</span>{% endcase %}</td>
+            <td class="text-end">{{ f.vcpus[1] }}</td>
+            <td class="text-end">{{ f.ram[1] }}</td>
+            <td class="text-end">{% if f.nvme %}{{ nvme.last }}{% endif %}</td>
+            <td class="text-center">{% if f.kvm %}<i class="bi bi-check-lg text-success-emphasis" title="Nested virtualization"></i>{% endif %}</td>
+        </tr>
+        <tr class="collapse instance-sizes" id="sizes-{{ f.family }}">
+            <td colspan="6">
+                <div class="instance-sizes-panel instance-accent-{{ f.category }} rounded-3 ms-4 me-2 mb-2 px-3 py-2">
+                    <table class="table table-sm table-borderless mb-0 fs-7">
+                        <thead>
+                        <tr>
+                            <th>Instance type</th>
+                            <th class="text-end">vCPUs</th>
+                            <th class="text-end">RAM (GiB)</th>
+                            {%- if f.nvme %}<th class="text-end" title="The local disk Sprinters uses as temp storage">NVMe disk (GiB)</th>{% endif %}
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {%- for s in f.sizes %}
+                        <tr data-type="{{ f.family }}.{{ s.name }}" data-vcpus="{{ s.vcpus }}" data-ram="{{ s.ram }}" data-nvme="{{ s.nvme | default: 0 }}">
+                            <td><code>{{ f.family }}.{{ s.name }}</code></td>
+                            <td class="text-end">{{ s.vcpus }}</td>
+                            <td class="text-end">{{ s.ram }}</td>
+                            {%- if f.nvme %}<td class="text-end">{{ s.nvme }}</td>{% endif %}
+                        </tr>
+                        {%- endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </td>
+        </tr>
+        {%- endfor -%}
+        <tr class="instance-filter-empty d-none">
+            <td colspan="6" class="text-center text-secondary py-4">No family matches these filters.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>

@@ -1,1 +1,8 @@
-<a href="/new" class="fs-10 badge badge-super rounded-pill text-bg-primary">New</a>
+{%- comment %}A New badge linking to /new. With since (the date of its what's new entry) only for 31 days, until the next build after that.{% endcomment -%}
+{%- assign show = true -%}
+{%- if include.since -%}
+{%- assign since = include.since | date: "%s" | plus: 0 -%}
+{%- assign age = site.time | date: "%s" | plus: 0 | minus: since -%}
+{%- if age >= 2678400 -%}{%- assign show = false -%}{%- endif -%}
+{%- endif -%}
+{%- if show -%}<a href="/new" class="fs-10 badge badge-super rounded-pill text-bg-primary">New</a>{%- endif -%}

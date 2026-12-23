@@ -31,7 +31,7 @@ account, under _Account_ → _AWS Regions_ in the AWS console.
 
 Need a region AWS has just launched? [Simply request it in the issue tracker](https://github.com/sprinters-sh/sprinters/issues).
 
-{% include h2.html text="Pricing" %}
+{% include h2.html id="pricing" text="Pricing" %}
 
 AWS charges vastly different amounts for EC2 instances in each region.
 

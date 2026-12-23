@@ -24,7 +24,7 @@ in your organizations' settings in the Sprinters Console:
 These are personal settings. Changing them will not affect which notifications are received
 by other members of your organization.
 
-{% include h2.html id="additional-recipients" text="Additional recipients" new=true %}
+{% include h2.html id="additional-recipients" text="Additional recipients" new="2026-12-01" %}
 
 Notifications often matter to people outside your GitHub organization. Members of an organization can therefore invite
 additional email addresses to receive its notifications, separately for each type:

@@ -1,3 +1,9 @@
+- date: "2026-12-23"
+  title: "Nested virtualization with KVM"
+  href: "/docs/instances#nested-virtualization"
+  image: "/assets/new/2026-12-23-kvm.png"
+  details: "Your jobs can now run their own virtual machines with KVM, for example with QEMU, Firecracker or the Android emulator. Sprinters enables it automatically on 7th and 8th generation Intel instances, such as <code>m8i</code>, <code>c8i</code> and <code>r8id</code>."
+
 - date: "2026-12-18"
   title: "25 more AWS regions"
   href: "/docs/aws-regions"
