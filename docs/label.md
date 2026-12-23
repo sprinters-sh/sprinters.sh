@@ -69,23 +69,20 @@ _image-name_
 | Image | Description |
 +-|-|-+
 | `ubuntu-22.04`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
-| `ubuntu-22.04-slim`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners, minus Android, CodeQL, Haskell and Julia |
-| `ubuntu-22.04-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
 {: .table }
 
 {% include h4.html text="Supported <strong>arm64</strong> Images" %}
 {% include h5.html text="Ubuntu 24.04" %}
 | Image | Description |
 +-|-|-+
-| `ubuntu-22.04-arm`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
-| `ubuntu-22.04-arm-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
+| `ubuntu-24.04-arm`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
+| `ubuntu-24.04-arm-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
 {: .table }
 
 {% include h5.html text="Ubuntu 22.04" %}
 | Image | Description |
 +-|-|-+
 | `ubuntu-22.04-arm`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
-| `ubuntu-22.04-arm-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
 {: .table }
 
 {% include h4.html text="Example" %}
