@@ -12,8 +12,10 @@
     <link href="/assets/bootstrap/5.3.9/bootstrap.min.css" rel="stylesheet"
           integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX">
     <link href="/assets/bootstrap-icons/1.13.2/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="/assets/sprinters.css" rel="stylesheet">
-    <link href="/assets/highlight.css" rel="stylesheet">
+    {%- comment %} Cloudflare and browsers cache assets for 4 hours: a new URL on every build keeps the pages and their CSS and JS in step {% endcomment %}
+    {%- assign build = site.time | date: "%s" %}
+    <link href="/assets/sprinters.css?v={{ build }}" rel="stylesheet">
+    <link href="/assets/highlight.css?v={{ build }}" rel="stylesheet">
     <link rel="alternate" type="application/rss+xml" href="{{ site.url }}/feed.xml" />
 </head>
 <body>
@@ -84,6 +86,6 @@
 </div>
 <script src="/assets/bootstrap/5.3.9/bootstrap.bundle.min.js"
         integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"></script>
-<script src="/assets/sprinters.js"></script>
+<script src="/assets/sprinters.js?v={{ build }}"></script>
 </body>
 </html>
