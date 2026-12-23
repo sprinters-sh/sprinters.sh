@@ -29,7 +29,7 @@ Pages use two layouts defined in `_layouts/`:
 - **Changelog** (`/new`) is driven entirely by `_data/new.yml` — add entries there, newest first. An entry with `upgrade_required: true` shows an "Upgrade required" badge (`_includes/upgrade-required.html`, linking to `/docs/upgrades`) for changes that need a Sprinters CloudFormation stack update.
 - **Docs nav order** is controlled by `_data/docs.yml` — add new doc pages there to appear in sidebar.
 - **Instance pricing tables** are built from `_includes/instance-price.html` + `_includes/instance-price-region.html`, which compute per-region min/max prices in Liquid and render a color-coded table.
-- Bootstrap 5.3.3 (dark theme) + Bootstrap Icons 1.13.1 are vendored under `assets/`.
+- Bootstrap 5.3.9 (dark theme) + Bootstrap Icons 1.13.2 are vendored under `assets/`.
 - `assets/sprinters.js` handles: copy-to-clipboard buttons on code blocks, newsletter form submission (Mailchimp JSONP), Bootstrap tooltip init.
 
 ## Content structure
