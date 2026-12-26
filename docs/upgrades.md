@@ -7,6 +7,59 @@ Every once in a while Sprinters will release new features that may need more per
 [Sprinters CloudFormation stack](/docs/setup#aws) grants. To use them, all you need to do is upgrade your stack to its latest version.
 This only takes a minute and doesn't interrupt your jobs.
 
+{% include h2.html id="changes" text="Changes requiring upgrades" %}
+Here is the list of changes that require stack upgrades:
+
+{% include h3.html id="image-copies" text="2026-12-18 Image copies" %}
+
+Previously Sprinters supported a limited number of AWS regions. In order to lift this limit and give you access to [all 
+AWS public regions](/docs/aws-regions) and pave the way for additional features, the way [images](/docs/images) are shared
+ has been changed. Sprinters will no longer maintain a list of public AMIs in each region. Instead images will be [copied](/docs/images#copies)
+as-needed directly into the desired region of your AWS account.
+
+For this, new [permissions](/docs/security#aws-permissions) are required:
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+        <tr class="table-active">
+            <th>Action</th>
+            <th>Usage</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><code>ec2:CopyImage</code></td>
+            <td>Copy the Sprinters images into your account's regions where you choose to launch runners</td>
+        </tr>
+        <tr>
+            <td><code>ec2:DescribeImages</code></td>
+            <td>Locate existing Sprinters images in your account</td>
+        </tr>
+        <tr>
+            <td><code>ec2:CreateTags</code></td>
+            <td>Tag Sprinters images and runner EC2 instances on creation as being used by Sprinters</td>
+        </tr>
+        <tr>
+            <td><code>ec2:DeregisterImage</code></td>
+            <td>Remove outdated and unused Sprinters images</td>
+        </tr>
+        <tr>
+            <td><code>ec2:DeleteSnapshot</code></td>
+            <td>Remove outdated and unused Sprinters images</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+Without the permissions to copy the runner images into your
+account, jobs keep using the public Sprinters images in the regions that have them, and fail in the others, with an error in the
+[Sprinters Console](https://console.sprinters.sh) asking you to update the stack. [Ubuntu 26.04 images](/docs/images#ubuntu-26) have no public version, so jobs using
+them fail in every region until you update. The public images will be removed on
+**2027-03-01**: from then on, jobs fail in every region until you update. From 2027-01-01, jobs still using the
+public images get a warning in the Sprinters Console, and we email you about it every week, and every day from
+2027-02-01.
+
 {% include h2.html id="how" text="How to upgrade" %}
 You have multiple easy options to perform the upgrade:
 
@@ -17,6 +70,8 @@ You have multiple easy options to perform the upgrade:
 2. Click _Next_, keep your GitHub account name as it is, and click _Next_ again.
 3. On the following page, acknowledge the creation of IAM resources, and click _Next_ one more time.
 4. On the review page, click _Submit_ to trigger the upgrade.
+
+<img src="/assets/upgrades/cloudformation-upgrade.png" alt="Sprinters AWS CloudFormation upgrade" class="screenshot">
 
 {% include h3.html id="cli" text="AWS CLI" %}
 
@@ -32,20 +87,3 @@ Alternatively, update the stack with the AWS CLI:
 {% include h3.html id="multiple" text="Multiple AWS accounts" %}
 
 If you use [multiple AWS accounts](/docs/aws-accounts#multiple), update the stack in each of them.
-
-{% include h2.html id="changes" text="Changes requiring upgrades" %}
-Here are the list of changes that require stack upgrades:
-
-{% include h3.html id="image-copies" text="2026-12-18 Image copies" %}
-
-Previously Sprinters supported a limited number of AWS regions. In order to lift this limit and give you access to [all 
-AWS public regions](/docs/aws-regions) and pave the way for additional features, the way [images](/docs/images) are shared
- has been changed. Sprinters will no longer maintain a list of public AMIs in each region. Instead images will be [copied](/docs/images#storage)
-as-needed directly into the desired region of your AWS account. For this [new permissions](/docs/security#aws-permissions) are required.
-
-Without the permissions to copy the runner images into your
-account, jobs keep using the public Sprinters images in the regions that have them, and fail in the others, with an error in the
-[Sprinters Console](https://console.sprinters.sh) asking you to update the stack. The public images will be removed on
-**2027-03-01**: from then on, jobs fail in every region until you update. From 2027-01-01, jobs still using the
-public images get a warning in the Sprinters Console, and we email you about it every week in January and every day in
-February.

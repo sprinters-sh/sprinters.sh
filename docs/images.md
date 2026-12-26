@@ -3,195 +3,163 @@ layout: docs
 title: "Images"
 ---
 
-Every runner instance is launched from an image. Sprinters provides a set of pre-built images for you to use.
+Every runner instance is launched from an image. Sprinters provides these, in every [AWS region](/docs/label#placement):
 
-These images are split across three dimensions: **OS**, **Arch** and **Variant**.
-
-{% include h2.html text="OS" %}
-
-You have the choice between **Ubuntu 24.04** and **Ubuntu 22.04**.
-
-Both are LTS releases, but unless you have a specific need
-to use Ubuntu 22.04, you should prefer Ubuntu 24.04 as the versions of the packages in its apt
-repositories are newer and Canonical will support it farther into the future.
-
-{% include h2.html text="Arch" %}
-
-You have the choice between **x64** and **arm64**.
-
-x64 has broader compatibility at this point, but if your workload permits it, switching to arm64 `-arm` images can enable you to use instances with a better price/performance ratio.
-
-{% include h2.html text="Variants" %}
-
-**On AWS, the smaller the image, the faster the instance boots and the lower the EBS costs are.**
-
-All Sprinters images are fully optimized for this by using a _read-only zstd-compressed root volume_.
-
-You can, however, trade installed software for performance by using one of the three variants Sprinters provides for each image: **Full**, **Slim** and **Minimal**.
-
-{% include h3.html text="Full" %}
-
-Full images are 100% identical to the equivalent images on GitHub-hosted runners.
-
-{% include h3.html text="Slim" %}
-
-Slim images are identical to full images, but without Android, CodeQL, Haskell and Julia.
-
-If you aren't using these tools, you should use `-slim` images without hesitation.
-They are otherwise identical to full images, boot slightly faster and have much lower EBS costs.
-
-{% include h3.html text="Minimal" %}
-
-Minimal images only contain Git, Git LFS, the GitHub CLI and Docker.
-
-If you set up your own environment by downloading the tools you use directly, installing `apt` packages or
-using setup actions like <code>actions/setup-<em>xyz</em></code>, you are ready to take things to their natural conclusion and go for our `-minimal` images.
-
-They are less than 1 GiB in size, boot very fast and have very low EBS costs. We highly recommend you give them a try.
-
-{% include h2.html text="Details" %}
-
-In every [supported AWS region](/docs/label#placement), Sprinters offers the following images:
-
-{% include h3.html text="Ubuntu 24.04" %}
-{% include h4.html text="x64" %}
 <div class="table-responsive">
-    <table class="table">
+    <table class="table" id="images">
         <thead>
         <tr>
             <th>Image</th>
-            <th>Variant</th>
+            <th>Arch</th>
+            <th><a href="#variants">Variant</a></th>
             <th class="text-end">Size</th>
-            <th class="text-end">Boot time</th>
+            <th class="text-end">Typical boot time</th>
         </tr>
         </thead>
         <tbody>
-        <tr>
-            <td><code>ubuntu-24.04</code><br><code>ubuntu-latest</code></td>
-            <td>Full</td>
-            <td class="text-end text-nowrap">12 GiB</td>
-            <td class="text-end">25-55s</td>
+        <tr id="ubuntu-26" class="table-active">
+            <th colspan="5">Ubuntu 26.04 {% include new.html since="2026-12-26" %}</th>
         </tr>
         <tr>
-            <td><code>ubuntu-24.04-slim</code></td>
+            <td class="text-nowrap"><code>ubuntu-26.04</code></td>
+            <td>x64</td>
+            <td>Full</td>
+            <td class="text-end text-nowrap">14 GiB</td>
+            <td class="text-end text-nowrap">19-24s</td>
+        </tr>
+        <tr>
+            <td class="text-nowrap"><code>ubuntu-26.04-minimal</code></td>
+            <td>x64</td>
+            <td>Minimal</td>
+            <td class="text-end text-nowrap">1 GiB</td>
+            <td class="text-end text-nowrap">10-20s</td>
+        </tr>
+        <tr>
+            <td class="text-nowrap"><code>ubuntu-26.04-arm</code></td>
+            <td>arm64</td>
+            <td>Full</td>
+            <td class="text-end text-nowrap">8 GiB</td>
+            <td class="text-end text-nowrap">12-22s</td>
+        </tr>
+        <tr>
+            <td class="text-nowrap"><code>ubuntu-26.04-arm-minimal</code></td>
+            <td>arm64</td>
+            <td>Minimal</td>
+            <td class="text-end text-nowrap">1 GiB</td>
+            <td class="text-end text-nowrap">10-20s</td>
+        </tr>
+        <tr id="ubuntu-24" class="table-active">
+            <th colspan="5">Ubuntu 24.04</th>
+        </tr>
+        <tr>
+            <td class="text-nowrap"><code>ubuntu-24.04</code> (default)</td>
+            <td>x64</td>
+            <td>Full</td>
+            <td class="text-end text-nowrap">14 GiB</td>
+            <td class="text-end text-nowrap">19-24s</td>
+        </tr>
+        <tr>
+            <td class="text-nowrap"><code>ubuntu-24.04-slim</code></td>
+            <td>x64</td>
             <td>Slim</td>
-            <td class="text-end text-nowrap">7 GiB</td>
-            <td class="text-end">20-40s</td>
+            <td class="text-end text-nowrap">10 GiB</td>
+            <td class="text-end text-nowrap">13-20s</td>
         </tr>
         <tr>
-            <td><code>ubuntu-24.04-minimal</code></td>
+            <td class="text-nowrap"><code>ubuntu-24.04-minimal</code></td>
+            <td>x64</td>
             <td>Minimal</td>
             <td class="text-end text-nowrap">1 GiB</td>
-            <td class="text-end">10-18s</td>
+            <td class="text-end text-nowrap">10-20s</td>
         </tr>
-        </tbody>
-    </table>
-</div>
-
-{% include h4.html text="arm64" %}
-<div class="table-responsive">
-    <table class="table">
-        <thead>
         <tr>
-            <th>Image</th>
-            <th>Variant</th>
-            <th class="text-end">Size</th>
-            <th class="text-end">Boot time</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td><code>ubuntu-24.04-arm</code></td>
+            <td class="text-nowrap"><code>ubuntu-24.04-arm</code></td>
+            <td>arm64</td>
             <td>Full</td>
-            <td class="text-end text-nowrap">7 GiB</td>
-            <td class="text-end">20-40s</td>
+            <td class="text-end text-nowrap">8 GiB</td>
+            <td class="text-end text-nowrap">12-22s</td>
         </tr>
         <tr>
-            <td><code>ubuntu-24.04-arm-minimal</code></td>
+            <td class="text-nowrap"><code>ubuntu-24.04-arm-minimal</code></td>
+            <td>arm64</td>
             <td>Minimal</td>
             <td class="text-end text-nowrap">1 GiB</td>
-            <td class="text-end">10-18s</td>
+            <td class="text-end text-nowrap">10-20s</td>
         </tr>
-        </tbody>
-    </table>
-</div>
-
-{% include h3.html text="Ubuntu 22.04" %}
-{% include h4.html text="x64" %}
-<div class="table-responsive">
-    <table class="table">
-        <thead>
-        <tr>
-            <th>Image</th>
-            <th>Variant</th>
-            <th class="text-end">Size</th>
-            <th class="text-end">Boot time</th>
+        <tr id="ubuntu-22" class="table-active">
+            <th colspan="5">Ubuntu 22.04</th>
         </tr>
-        </thead>
-        <tbody>
         <tr>
-            <td><code>ubuntu-22.04</code></td>
+            <td class="text-nowrap"><code>ubuntu-22.04</code></td>
+            <td>x64</td>
             <td>Full</td>
-            <td class="text-end text-nowrap">13 GiB</td>
-            <td class="text-end">25-55s</td>
+            <td class="text-end text-nowrap">15 GiB</td>
+            <td class="text-end text-nowrap">35-45s</td>
         </tr>
-        </tbody>
-    </table>
-</div>
-
-{% include h4.html text="arm64" %}
-<div class="table-responsive">
-    <table class="table">
-        <thead>
         <tr>
-            <th>Image</th>
-            <th>Variant</th>
-            <th class="text-end">Size</th>
-            <th class="text-end">Boot time</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr>
-            <td><code>ubuntu-22.04-arm</code></td>
+            <td class="text-nowrap"><code>ubuntu-22.04-arm</code></td>
+            <td>arm64</td>
             <td>Full</td>
-            <td class="text-end text-nowrap">7 GiB</td>
-            <td class="text-end">20-40s</td>
+            <td class="text-end text-nowrap">8 GiB</td>
+            <td class="text-end text-nowrap">20-40s</td>
         </tr>
         </tbody>
     </table>
 </div>
 
-{% include h2.html id="updates" text="Updates" %}
-
-All images are updated as soon as GitHub updates its images for GitHub-hosted runners. This usually happens every week or two.
-
-{% include h2.html text="Usage" %}
-
-If not explicitly specified, a job will use the `ubuntu-latest` image, which is an alias for the `ubuntu-24.04` image (Ubuntu 24.04 x64 full variant).
-
-To use a different image, simply [append its name to the label](/docs/label#image):
+To choose one, [add its name to the label](/docs/label#image):
 
 <div class="alert alert-info font-monospace p-0 mb-3 position-relative" role="alert">
     <pre class="mb-0 p-2 fs-7">runs-on: sprinters:aws:<span class="text-warning fw-bold">ubuntu-24.04-minimal</span></pre>
 </div>
 
-This job will now use the `ubuntu-24.04-minimal` image.
+Without one, or with `ubuntu-latest`, jobs use `ubuntu-24.04`, until [they move to Ubuntu 26.04](#ubuntu-latest) on 2027-03-01.
 
-{% include h2.html id="storage" text="AMIs and Storage" %}
+**Ubuntu 26.04 requires the permissions to copy images into your AWS account.** If you installed Sprinters before
+2026-12-18, [upgrade your CloudFormation stack](/docs/upgrades#image-copies) first, or jobs using these images fail.
 
-Runner images are regular private AMIs. Sprinters copies them into your AWS account and tags them with `sprinters:sprinters` = `true`.
-AWS bills your account for their EBS snapshot storage and for the transfer between regions, just like for any other AMI.
+{% include h2.html id="variants" text="Variants" %}
 
-The runner images are copied as-needed when jobs request them in specific regions,
-directly into each region your jobs run in.
+**The smaller the image, the faster the instance boots and the lower the EBS costs are.** We highly recommend the
+smallest variant that has what your jobs need:
 
-The first time a specific runner image is required in a region, the requesting job waits and Sprinters triggers an image copy.
-Once the copy completes (usually within 2-5 minutes) the job begins executing automatically. Subsequent job launches in
-that region execute immediately.  
+- **Minimal** images only contain Git, Git LFS, the GitHub CLI and Docker. They are ideal if your jobs set up their own
+  environment, by downloading their tools, installing `apt` packages or using actions like <code>actions/setup-<em>xyz</em></code>.
+- **Slim** images are identical to full ones, but without Android, CodeQL, Haskell and Julia.
+- **Full** images are identical to the ones on GitHub-hosted runners.
 
-If a newer version of an image is available when a job launches, Sprinters executes the job immediately using the existing version.
-In parallel, it also starts a background copy of the newer image version to your region.
-The next job run there will then automatically pick it up.
+If your jobs can run on arm64, prefer the `-arm` images: arm64 instances offer a better price/performance ratio than x64 ones.
+
+All images are updated as soon as GitHub updates its own, usually every week or two.
+
+{% include h2.html id="ubuntu-latest" text="Move of ubuntu-latest to Ubuntu 26.04" %}
+
+On **2027-03-01** (00:00 UTC), jobs whose label doesn't pin an Ubuntu version move from Ubuntu 24.04 to Ubuntu 26.04:
+
+| Image in the label | Arch | Until then | From 2027-03-01 |
++-|-|-|-+
+| `ubuntu-latest`{: .text-nowrap }, or none | x64 | `ubuntu-24.04`{: .text-nowrap } | `ubuntu-26.04`{: .text-nowrap } |
+| None | arm64 | `ubuntu-24.04-arm`{: .text-nowrap } | `ubuntu-26.04-arm`{: .text-nowrap } |
+| `minimal`{: .text-nowrap } | x64 | `ubuntu-24.04-minimal`{: .text-nowrap } | `ubuntu-26.04-minimal`{: .text-nowrap } |
+| `minimal`{: .text-nowrap } | arm64 | `ubuntu-24.04-arm-minimal`{: .text-nowrap } | `ubuntu-26.04-arm-minimal`{: .text-nowrap } |
+{: .table .table-striped }
+
+Labels naming a version, like `ubuntu-24.04` or `ubuntu-24.04-arm`, don't change.
+
+You don't have to do anything if your jobs work on Ubuntu 26.04. To check that before the move, set the image in your label to
+the one in the last column. To stay on Ubuntu 24.04, set it to the one in the "Until then" column.
+
+From 2027-01-01, the affected jobs get a warning in the [Sprinters Console](https://console.sprinters.sh), and we email you
+about it every week, and every day from 2027-02-22.
+
+<a id="storage"></a>
+{% include h2.html id="copies" text="Copies in your AWS account" %}
+
+Sprinters copies the images your jobs use into your AWS account, as private AMIs tagged with `sprinters:sprinters` = `true`,
+in each region your jobs run in.
+
+The first job using an image in a region waits until it is copied, usually 2-5 minutes. Later jobs start immediately, also
+when there is a newer version of the image: they use the existing copy, while Sprinters copies the newer one in the background.
 
 {% include h3.html id="housekeeping" text="Housekeeping" %}
 Sprinters automatically removes:
@@ -202,7 +170,7 @@ Sprinters automatically removes:
 {% include h3.html id="copies-cost" text="Cost" %}
 
 AWS bills the storage of a copy for the data it contains, not for the size of its disk, and the transfer of each new
-version of an image into each region it is used in. Estimates per image and region, at AWS's prices as of December 2026:
+version of an image into each region it is used in. Estimates per image and region, at AWS's prices as of 2026-12:
 
 <div class="table-responsive">
     <table class="table table-bordered">
@@ -223,6 +191,12 @@ version of an image into each region it is used in. Estimates per image and regi
         </tr>
         <tr>
             <td>Full (arm64)</td>
+            <td>~8 GB</td>
+            <td>~$0.40 / month</td>
+            <td>~$0.16</td>
+        </tr>
+        <tr>
+            <td>Slim (x64)</td>
             <td>~10 GB</td>
             <td>~$0.50 / month</td>
             <td>~$0.20</td>

@@ -122,7 +122,7 @@ Sprinters strictly adheres to the principle of **least-privilege** and only requ
         <tbody>
         <tr>
             <td><code>ec2:CopyImage</code></td>
-            <td><a href="/docs/images#storage">Copy the Sprinters images</a> into your account's regions where you choose to launch runners</td>
+            <td><a href="/docs/images#copies">Copy the Sprinters images</a> into your account's regions where you choose to launch runners</td>
         </tr>
         <tr>
             <td><code>ec2:DescribeImages</code></td>

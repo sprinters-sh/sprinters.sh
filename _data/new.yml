@@ -1,3 +1,9 @@
+- date: "2026-12-26"
+  title: "Ubuntu 26.04 images"
+  href: "/docs/images#ubuntu-26"
+  image: "/assets/new/2026-12-26-ubuntu-26.png"
+  details: "Your jobs can now run on Ubuntu 26.04, with full and minimal images for x64 and arm64. Set the image in your label to <code>ubuntu-26.04</code> to try it before <code>ubuntu-latest</code> moves to it on 2027-03-01."
+
 - date: "2026-12-23"
   title: "Nested virtualization with KVM"
   href: "/docs/instances#nested-virtualization"

@@ -23,7 +23,7 @@ You can choose from {{ site.data["aws-regions"].size }} different AWS regions ac
     </tbody>
 </table>
 
-Sprinters [copies its images into your AWS account](/docs/images#storage), in each region your jobs run in: the first
+Sprinters [copies its images into your AWS account](/docs/images#copies), in each region your jobs run in: the first
 job of each image in a region waits for its copy, usually 2–5 minutes.
 
 Regions that AWS doesn't enable by default (such as `af-south-1` or `ap-east-1`) must first be enabled for your AWS

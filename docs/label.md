@@ -21,7 +21,7 @@ And adjust it to:
 
 Now, whenever this job is started, Sprinters will automatically launch a runner for it on your AWS account as
 a `t3.large` (x64, 2 vCPUs, 8 GiB RAM) EC2 instance with `10` GiB of temp disk space and `4` GiB of swap
-in the default VPC of the `us-east-1` region using the `ubuntu-latest` [image](/docs/image).
+in the default VPC of the `us-east-1` region using the `ubuntu-latest` [image](/docs/images).
 
 This default most closely matches GitHub-hosted runners, at a fraction of the price.
 
@@ -54,13 +54,23 @@ You can set the [image](/docs/images) for the runner by replacing the one in the
 _image-name_
 
 {% include h4.html text="Default" %}
-`ubuntu-latest`
+`ubuntu-latest`, which [moves to Ubuntu 26.04](/docs/images#ubuntu-latest) on 2027-03-01 (`ubuntu-24.04-arm`, moving to
+`ubuntu-26.04-arm`, with an arm64 instance type)
 
 {% include h4.html text="Supported <strong>x64</strong> Images" %}
+{% include h5.html text="Ubuntu 26.04" %}
+| Image | Description |
++-|-|-+
+| `ubuntu-26.04`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
+| `ubuntu-26.04-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
+{: .table }
+
+Ubuntu 26.04 images require the [permissions to copy images](/docs/upgrades#image-copies) into your AWS account.
+
 {% include h5.html text="Ubuntu 24.04" %}
 | Image | Description |
 +-|-|-+
-| `ubuntu-latest`{: .text-nowrap } <br> `ubuntu-24.04`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
+| `ubuntu-latest`{: .text-nowrap } <br> `ubuntu-24.04`{: .text-nowrap } | Identical to the `ubuntu-24.04` one available for GitHub-hosted runners |
 | `ubuntu-24.04-slim`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners, minus Android, CodeQL, Haskell and Julia |
 | `ubuntu-24.04-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
 {: .table }
@@ -72,6 +82,15 @@ _image-name_
 {: .table }
 
 {% include h4.html text="Supported <strong>arm64</strong> Images" %}
+{% include h5.html text="Ubuntu 26.04" %}
+| Image | Description |
++-|-|-+
+| `ubuntu-26.04-arm`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
+| `ubuntu-26.04-arm-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
+{: .table }
+
+Ubuntu 26.04 images require the [permissions to copy images](/docs/upgrades#image-copies) into your AWS account.
+
 {% include h5.html text="Ubuntu 24.04" %}
 | Image | Description |
 +-|-|-+
