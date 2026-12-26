@@ -181,7 +181,7 @@
 
 - date: "2025-03-28"
   title: "Size optimization for temp volume"
-  href: "/docs/volumes#size"
+  href: "/docs/temp#gp3-optimization"
   image: "/assets/new/2025-03-28-temp-optimization.png"
   details: "Not sure how large your temp volume should be? You can now see its actual usage at the end of every job run, allowing you to right-size it and lower your EBS costs with confidence."
 
@@ -217,7 +217,7 @@
 
 - date: "2025-02-15"
   title: "AWS instance profile support"
-  href: "/docs/label#instance-profile"
+  href: "/docs/aws-resources#credentials"
   image: "/assets/new/2025-02-15-instance-profile.png"
   details: "You can now access resources in your AWS account from your runners without the need to store long-lived AWS credentials as GitHub Actions secrets. By appending an IAM instance profile name to your label, your runner instance will automatically have AWS credentials available with the permissions of the IAM role linked to that instance profile."
 
@@ -253,7 +253,7 @@
 
 - date: "2025-02-04"
   title: "Simplified CloudFormation-based AWS account setup"
-  href: "/docs/setup/#cloudformation"
+  href: "/docs/setup#aws"
   image: "/assets/new/2025-02-04-cloudformation.png"
   details: "Getting set up is now easier with our new Cloudformation-based setup which eliminates a number of manual steps."
 

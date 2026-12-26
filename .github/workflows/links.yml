@@ -1,0 +1,20 @@
+name: links
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      # Builds the site the way GitHub Pages does
+      - uses: actions/jekyll-build-pages@v1
+
+      - run: ./check-links.sh _site

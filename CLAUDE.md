@@ -17,6 +17,10 @@ docker-compose up
 
 Site is then available at `http://localhost:4000`. Jekyll watches for file changes and reloads automatically (`--watch --force_polling`). There is no Gemfile — all Ruby/Jekyll dependencies are baked into the Docker image.
 
+## Checking links
+
+`./check-links.sh` builds the site and checks the links between its own pages, including their `#anchors`, with lychee. The `links` workflow runs it on every push, but doesn't stop GitHub Pages from publishing, so run it before pushing. The console and its emails (in infrastructurex) also link to anchors of the docs, which nothing checks: keep the old anchor when renaming a section.
+
 ## Site architecture
 
 Pages use two layouts defined in `_layouts/`:
