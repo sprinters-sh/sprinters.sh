@@ -13,5 +13,6 @@
 - path: "docs/tips.md"
 - path: "docs/benchmarks.md"
 - path: "docs/notifications.md"
+- path: "docs/mcp.md"
 - path: "docs/upgrades.md"
 - path: "docs/troubleshooting.md"

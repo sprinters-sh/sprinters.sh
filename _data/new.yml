@@ -1,3 +1,9 @@
+- date: "2026-12-27"
+  title: "Connect your coding agent with MCP"
+  href: "/docs/mcp"
+  image: "/assets/new/2026-12-27-mcp.png"
+  details: "Your coding agent can now look up your Sprinters jobs by itself: ask it why a job didn't start, what your jobs cost or how much you save. Connect it to the new Sprinters MCP server and sign in with GitHub. Agents can only read, and you choose which accounts they see."
+
 - date: "2026-12-26"
   title: "Ubuntu 26.04 images"
   href: "/docs/images#ubuntu-26"
