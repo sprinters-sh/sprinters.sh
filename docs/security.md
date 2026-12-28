@@ -149,6 +149,10 @@ Sprinters strictly adheres to the principle of **least-privilege** and only requ
             <td>Automatically select cheapest availability zone for spot instances and calculate savings</td>
         </tr>
         <tr>
+            <td><code>ec2:DescribeSpotInstanceRequests</code></td>
+            <td>Check whether AWS is reclaiming a runner's spot instance</td>
+        </tr>
+        <tr>
             <td><code>ec2:TerminateInstances</code></td>
             <td>Clean up runner EC2 instances in case they fail to gracefully shut down</td>
         </tr>
