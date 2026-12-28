@@ -165,6 +165,10 @@ Sprinters strictly adheres to the principle of **least-privilege** and only requ
             <td>Remove outdated and unused Sprinters images</td>
         </tr>
         <tr>
+            <td><code>servicequotas:GetServiceQuota</code></td>
+            <td>Diagnose EC2 instance launch failures due to quota limits</td>
+        </tr>
+        <tr>
             <td><code>iam:PassRole</code></td>
             <td>Enable runner EC2 instances to use IAM instance profiles</td>
         </tr>
