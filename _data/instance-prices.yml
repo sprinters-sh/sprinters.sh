@@ -115,7 +115,7 @@ c6id:
   ap-northeast-1: 0.06405
   ap-northeast-2: 0.05775
   ap-northeast-3: 0
-  ap-south-1: 0
+  ap-south-1: 0.051975
   ap-south-2: 0
   ap-southeast-1: 0.0588
   ap-southeast-2: 0.06615
@@ -128,7 +128,7 @@ c6id:
   ca-west-1: 0.05565
   eu-central-1: 0.058275
   eu-central-2: 0
-  eu-north-1: 0
+  eu-north-1: 0.0546
   eu-south-1: 0.05985
   eu-south-2: 0
   eu-west-1: 0.057225
@@ -142,7 +142,7 @@ c6id:
   sa-west-1: 0.05544
   us-east-1: 0.0504
   us-east-2: 0.0504
-  us-west-1: 0
+  us-west-1: 0.063
   us-west-2: 0.0504
 c7i:
   af-south-1: 0.05985
@@ -206,7 +206,7 @@ c7i-flex:
   eu-west-1: 0.045485
   eu-west-2: 0.050375
   eu-west-3: 0.050375
-  il-central-1: 0
+  il-central-1: 0.04776
   me-central-1: 0.050945
   me-south-1: 0
   mx-central-1: 0.04451
@@ -311,8 +311,8 @@ c8id:
   eu-north-1: 0.06006
   eu-south-1: 0
   eu-south-2: 0.06295
-  eu-west-1: 0
-  eu-west-2: 0
+  eu-west-1: 0.06295
+  eu-west-2: 0.06641
   eu-west-3: 0
   il-central-1: 0
   me-central-1: 0
@@ -530,7 +530,7 @@ m7i-flex:
   eu-west-1: 0.053365
   eu-west-2: 0.05536
   eu-west-3: 0.05586
-  il-central-1: 0
+  il-central-1: 0.056035
   me-central-1: 0
   me-south-1: 0
   mx-central-1: 0.050275
@@ -781,7 +781,7 @@ r6id:
   eu-south-2: 0.084
   eu-west-1: 0.084
   eu-west-2: 0.088725
-  eu-west-3: 0
+  eu-west-3: 0.08875
   il-central-1: 0.0882
   me-central-1: 0
   me-south-1: 0
@@ -1159,10 +1159,10 @@ c8a:
   ap-northeast-1: 0.06783
   ap-northeast-2: 0
   ap-northeast-3: 0
-  ap-south-1: 0
+  ap-south-1: 0.053885
   ap-south-2: 0
   ap-southeast-1: 0
-  ap-southeast-2: 0
+  ap-southeast-2: 0.070365
   ap-southeast-3: 0
   ap-southeast-4: 0
   ap-southeast-5: 0
@@ -1323,7 +1323,7 @@ m7a:
   eu-west-2: 0.067015
   eu-west-3: 0
   il-central-1: 0
-  me-central-1: 0
+  me-central-1: 0.071065
   me-south-1: 0
   mx-central-1: 0
   sa-east-1: 0
@@ -1352,11 +1352,11 @@ m8a:
   ca-west-1: 0
   eu-central-1: 0.0729
   eu-central-2: 0
-  eu-north-1: 0
+  eu-north-1: 0.06466
   eu-south-1: 0
   eu-south-2: 0.06783
   eu-west-1: 0.06783
-  eu-west-2: 0
+  eu-west-2: 0.070365
   eu-west-3: 0
   il-central-1: 0
   me-central-1: 0
@@ -1789,7 +1789,7 @@ c8gd:
   eu-south-2: 0.05562
   eu-west-1: 0.05562
   eu-west-2: 0.05868
-  eu-west-3: 0
+  eu-west-3: 0.05869
   il-central-1: 0
   me-central-1: 0
   me-south-1: 0
@@ -1807,7 +1807,7 @@ c9g:
   ap-northeast-1: 0.05453
   ap-northeast-2: 0.04892
   ap-northeast-3: 0
-  ap-south-1: 0
+  ap-south-1: 0.04318
   ap-south-2: 0
   ap-southeast-1: 0.04994
   ap-southeast-2: 0.05657
@@ -1820,11 +1820,11 @@ c9g:
   ca-west-1: 0
   eu-central-1: 0.04943
   eu-central-2: 0
-  eu-north-1: 0
+  eu-north-1: 0.04638
   eu-south-1: 0
   eu-south-2: 0.04647
   eu-west-1: 0.04648
-  eu-west-2: 0
+  eu-west-2: 0.05147
   eu-west-3: 0
   il-central-1: 0
   me-central-1: 0
@@ -1834,7 +1834,7 @@ c9g:
   sa-west-1: 0
   us-east-1: 0.04347
   us-east-2: 0.04332
-  us-west-1: 0
+  us-west-1: 0.05402
   us-west-2: 0.04347
 c9gd:
   af-south-1: 0
@@ -1843,7 +1843,7 @@ c9gd:
   ap-northeast-1: 0.06786
   ap-northeast-2: 0.06119
   ap-northeast-3: 0
-  ap-south-1: 0
+  ap-south-1: 0.05523
   ap-south-2: 0
   ap-southeast-1: 0.06229
   ap-southeast-2: 0
@@ -1856,7 +1856,7 @@ c9gd:
   ca-west-1: 0
   eu-central-1: 0.06175
   eu-central-2: 0
-  eu-north-1: 0
+  eu-north-1: 0.05785
   eu-south-1: 0
   eu-south-2: 0.06063
   eu-west-1: 0.06063
@@ -2058,7 +2058,7 @@ m8gd:
   ap-east-2: 0
   ap-northeast-1: 0.0745
   ap-northeast-2: 0
-  ap-northeast-3: 0
+  ap-northeast-3: 0.0745
   ap-south-1: 0.03834
   ap-south-2: 0
   ap-southeast-1: 0.07195
@@ -2078,7 +2078,7 @@ m8gd:
   eu-west-1: 0.0643
   eu-west-2: 0.06685
   eu-west-3: 0.06736
-  il-central-1: 0
+  il-central-1: 0.06751
   me-central-1: 0
   me-south-1: 0
   mx-central-1: 0.06054
@@ -2095,7 +2095,7 @@ m9g:
   ap-northeast-1: 0.06319
   ap-northeast-2: 0.06014
   ap-northeast-3: 0
-  ap-south-1: 0
+  ap-south-1: 0.05133
   ap-south-2: 0
   ap-southeast-1: 0.06115
   ap-southeast-2: 0.06115
@@ -2108,12 +2108,12 @@ m9g:
   ca-west-1: 0
   eu-central-1: 0.05861
   eu-central-2: 0
-  eu-north-1: 0
+  eu-north-1: 0.05198
   eu-south-1: 0
   eu-south-2: 0.05449
   eu-west-1: 0.05452
-  eu-west-2: 0
-  eu-west-3: 0
+  eu-west-2: 0.05657
+  eu-west-3: 0.05707
   il-central-1: 0
   me-central-1: 0
   me-south-1: 0
@@ -2131,7 +2131,7 @@ m9gd:
   ap-northeast-1: 0.0812
   ap-northeast-2: 0.07732
   ap-northeast-3: 0
-  ap-south-1: 0
+  ap-south-1: 0.06788
   ap-south-2: 0
   ap-southeast-1: 0.07843
   ap-southeast-2: 0.07898
@@ -2144,7 +2144,7 @@ m9gd:
   ca-west-1: 0
   eu-central-1: 0.07565
   eu-central-2: 0
-  eu-north-1: 0
+  eu-north-1: 0.06675
   eu-south-1: 0
   eu-south-2: 0.07009
   eu-west-1: 0.07009
