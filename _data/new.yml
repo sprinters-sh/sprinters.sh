@@ -1,3 +1,9 @@
+- date: "2026-12-29"
+  title: "Faster default instances"
+  href: "/docs/instances#choosing"
+  image: "/assets/new/2026-12-29-default-instances.png"
+  details: "Jobs without an instance type in their label now run on <code>m7i-flex.large</code> (x64) and <code>m8g.large</code> (arm64) instead of <code>t3.large</code> and <code>t4g.large</code>. They have the same number of vCPUs and amount of RAM, but newer CPUs: building the Linux kernel takes 37% less time on x64 and 47% less on arm64."
+
 - date: "2026-12-27"
   title: "Connect your coding agent with MCP"
   href: "/docs/mcp"

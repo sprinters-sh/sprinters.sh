@@ -20,7 +20,7 @@ And adjust it to:
 </div>
 
 Now, whenever this job is started, Sprinters will automatically launch a runner for it on your AWS account as
-a `t3.large` (x64, 2 vCPUs, 8 GiB RAM) EC2 instance with `10` GiB of temp disk space and `4` GiB of swap
+an `m7i-flex.large` (x64, 2 vCPUs, 8 GiB RAM) EC2 instance with `10` GiB of temp disk space and `4` GiB of swap
 in the default VPC of the `us-east-1` region using the `ubuntu-latest` [image](/docs/images).
 
 This default most closely matches GitHub-hosted runners, at a fraction of the price.
@@ -181,7 +181,8 @@ You can set the type of [instance](/docs/instances) on which launch the runner b
 _aws-instance-type_
 
 {% include h4.html text="Default" %}
-`t3.large` for x64 images, `t4g.large` for arm64 images.
+`m7i-flex.large` for x64 images, `m8g.large` for arm64 images.
+In the few regions without them, a [similar instance type](/docs/instances#choosing) with the same number of vCPUs and amount of RAM.
 
 {% include h4.html text="Supported Instance Types" %}
 Sprinters supports **{% include instance-count.html %} different EC2 instance types**, across all modern generations of the `m`, `c`, `r` and `t` families,
