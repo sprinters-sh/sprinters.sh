@@ -5,13 +5,25 @@ title: "Troubleshooting"
 
 Learn how to solve the most common issues you may encounter during setup or on GitHub workflow summaries:
 
+- [Sprinters couldn't start a runner for this job](#launch-error)
 - [The run was canceled by @sprinters-sh[bot].](#canceled-bot)
 - [The self-hosted runner: i-0123456789abcdef0 lost communication with the server.](#lost-communication)
 
+{% include h2.html id="launch-error" text="Sprinters couldn't start a runner for this job" %}
+
+Sprinters couldn't launch an instance for this job, for example because its label is invalid, you have no credits left or
+your AWS account doesn't permit it. The job fails, while the other jobs of the workflow run continue.
+
+<img src="/assets/troubleshooting/launch-error.png" alt="Launch error on GitHub" class="screenshot">
+
+The summary of the workflow run shows the exact cause and links to how to fix it. As everyone can read the summaries of
+public repositories, theirs only link to the details in the [Sprinters Console](https://console.sprinters.sh).
+
+Once you have fixed the cause, use *Re-run failed jobs* on GitHub to run the job again.
+
 {% include h2.html id="canceled-bot" text="The run was canceled by @sprinters-sh[bot]." %}
 
-There was a problem launching an instance in your AWS account. GitHub unfortunately doesn't permit external tools to post
-additional details in the workflow summary.
+There was a problem with an instance in your AWS account, and Sprinters couldn't show its cause on GitHub.
 
 In the [Sprinters Console](https://console.sprinters.sh), the workflow run will show the exact cause of the error and how to fix it.
 
