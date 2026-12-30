@@ -1,3 +1,9 @@
+- date: "2026-12-30"
+  title: "Launch errors shown on GitHub"
+  href: "/docs/troubleshooting#launch-error"
+  image: "/assets/troubleshooting/launch-error.png"
+  details: "When Sprinters can't start a runner for a job, the exact cause and links to how to fix it are now shown directly on GitHub's run summary page."
+
 - date: "2026-12-29"
   title: "Faster default instances"
   href: "/docs/instances#choosing"
