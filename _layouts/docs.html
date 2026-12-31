@@ -38,7 +38,7 @@ title: "Docs"
                 data-bs-target="#offcanvasResponsive" aria-controls="offcanvasResponsive">Jump to ...
         </button>
 
-        {% include h1.html text=page.title %}
+        {% include h1.html text=page.title new=page.new %}
         {{ content }}
         {% include back.html path=page.back %}
         {% include previous-next.html previous=previous_page.path next=next_page.path %}

@@ -9,7 +9,7 @@ Learn how to solve the most common issues you may encounter during setup or on G
 - [The run was canceled by @sprinters-sh[bot].](#canceled-bot)
 - [The self-hosted runner: i-0123456789abcdef0 lost communication with the server.](#lost-communication)
 
-{% include h2.html id="launch-error" text="Sprinters couldn't start a runner for this job" %}
+{% include h2.html id="launch-error" text="Sprinters couldn't start a runner for this job" new="2026-12-30" %}
 
 Sprinters couldn't launch an instance for this job, for example because its label is invalid, you have no credits left or
 your AWS account doesn't permit it. The job fails, while the other jobs of the workflow run continue.

@@ -1,3 +1,9 @@
+- date: "2026-12-31"
+  title: "Default AWS region"
+  href: "/docs/aws-regions#default"
+  image: "/assets/new/2026-12-31-default-region.png"
+  details: "You can now set the AWS region your jobs run in by default when their label doesn't specify one. Previously they always used <code>us-east-1</code>."
+
 - date: "2026-12-30"
   title: "Launch errors shown on GitHub"
   href: "/docs/troubleshooting#launch-error"

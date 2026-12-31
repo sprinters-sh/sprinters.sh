@@ -21,7 +21,7 @@ And adjust it to:
 
 Now, whenever this job is started, Sprinters will automatically launch a runner for it on your AWS account as
 an `m7i-flex.large` (x64, 2 vCPUs, 8 GiB RAM) EC2 instance with `10` GiB of temp disk space and `4` GiB of swap
-in the default VPC of the `us-east-1` region using the `ubuntu-latest` [image](/docs/images).
+in the default VPC of your [default region](/docs/aws-regions#default) using the `ubuntu-latest` [image](/docs/images).
 
 This default most closely matches GitHub-hosted runners, at a fraction of the price.
 
@@ -123,7 +123,7 @@ All parts are separated by a `/`.
 _aws-region_/_aws-availability-zone_/_aws-subnet-id_
 
 {% include h4.html text="Default" %}
-`us-east-1` (random subnet of a random availability zone of the default VPC of `us-east-1`)
+Random _subnet_ in a random _availability zone_ of the default VPC of your [default region](/docs/aws-regions#default)
 
 {% include h4.html text="Supported Regions" %}
 You can choose from a large range of [supported AWS regions](/docs/aws-regions) around the globe.

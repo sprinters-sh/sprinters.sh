@@ -48,6 +48,6 @@ Pages use two layouts defined in `_layouts/`:
 
 The instance tables (`docs/instances.md`), the instance count (`_includes/instance-count.html`, used by `docs/instances.md`, `docs/label.md`, `index.html` and `pricing.html`) and the capability columns (NVMe, KVM) are all rendered from `_data/instance-families.yml`. Don't edit it by hand: regenerate it from infrastructurex (a sibling of this repository) with `./gradlew :sprinters-base:runInstanceFamilyGenerator` once the new family is in its `AwsInstanceType`. A family new to the file gets today's date as `added`, which shows a New badge for 31 days; an existing family keeps its date.
 
-New badges (`_includes/new.html`) take the date of their what's new entry and disappear 31 days later, at the next build: `since=` for the include, `new="<date>"` for the `h2.html` and `h3.html` headings, `added` for instance families.
+New badges (`_includes/new.html`) take the date of their what's new entry and disappear 31 days later, at the next build: `since=` for the include, `new="<date>"` for the `h2.html` and `h3.html` headings, `new: "<date>"` in the front matter of a docs page (its title and navigation item), `added` for instance families.
 
 Then prepend a changelog entry to `_data/new.yml`. Each entry requires a screenshot image under `assets/new/` that must be created separately.

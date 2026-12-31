@@ -27,7 +27,8 @@ Setting this up only takes 4 clicks with the {% include external-link.html text=
         href="https://github.com/sprinters-sh/sprinters/blob/main/setup/aws/sprinters-setup.yml" %}.
 
 Acknowledge the creation of IAM resources
-and click _Create stack_. After CloudFormation completes, copy your AWS account ID to complete the setup:
+and click _Create stack_. After CloudFormation completes, copy your AWS account ID and choose your
+[default region](/docs/aws-regions#default) to complete the setup:
 
 <img src="/assets/setup/aws.png" alt="Sprinters AWS CloudFormation setup" class="screenshot">
 

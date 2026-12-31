@@ -1,6 +1,7 @@
 ---
 layout: docs
 title: "Agents (MCP)"
+new: "2026-12-27"
 ---
 
 Connect your coding agent to Sprinters, and it can look up your jobs by itself: why a job didn't start, how to fix it,
