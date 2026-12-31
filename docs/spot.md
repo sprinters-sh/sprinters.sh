@@ -50,8 +50,12 @@ You could, for example, run compile and test tasks on spot instances and deploy 
 
 AWS sometimes doesn't have enough capacity available and will refuse to launch your instances as spot.
 To avoid having your jobs fail because of this, Sprinters has a handy fallback mechanism, where it will
-first try to launch your job using a spot instance. If this doesn't succeed, it will immediately retry
-using an on-demand instance.
+first try to launch your job using a spot instance in up to three _availability zones_, starting with the cheapest one.
+If none of them has any spot capacity left, it will immediately retry using an on-demand instance.
+
+If your label specifies a _subnet id_ or an _availability zone_, Sprinters will only try that one.
+
+Spot is also only used while it is actually cheaper than on-demand. To always launch a spot instance, set `spot=true` instead.
 
 All you need to do to activate this, is set `spot=auto`:
 {: .mb-1 }

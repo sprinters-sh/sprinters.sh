@@ -214,14 +214,14 @@ spot=_`auto|true|false`_
 +-|-+
 | `false` | Always run as on-demand, foregoing the savings of spot for guaranteed execution. |
 | `true`  | Force the instance to launch as spot. Fail if AWS currently doesn't have enough spot capacity available. |
-| `auto`  | Attempt to launch the instance as spot. Automatically fall back to on-demand if AWS currently doesn't have enough spot capacity available. |
-| `rerun`  | Attempt to launch the instance as spot. Automatically fall back to on-demand if AWS currently doesn't have enough spot capacity available. If the instance is launched as spot and it is reclaimed, automatically rerun the job using an on-demand instance. |
+| `auto`  | Attempt to launch the instance as spot. Automatically fall back to on-demand if AWS currently doesn't have enough spot capacity available, or if spot isn't cheaper. |
+| `rerun`  | Attempt to launch the instance as spot. Automatically fall back to on-demand if AWS currently doesn't have enough spot capacity available, or if spot isn't cheaper. If the instance is launched as spot and it is reclaimed, automatically rerun the job using an on-demand instance. |
 {: .table }
 
 {% include h4.html text="Note" %}
 
 If neither a _subnet id_ nor an _availability zone_ was specified, Sprinters will automatically select the _availability zone_
-with the cheapest spot price at the time of launch.
+with the cheapest spot price at the time of launch (falling back to the next two in order if AWS doesn't have enough spot capacity available there).
 
 {% include h4.html text="Example" %}
 To force the use of much cheaper spot instances, change the label to:
