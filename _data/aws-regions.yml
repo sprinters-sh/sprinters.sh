@@ -41,7 +41,7 @@
   opt_in: true
   new: true
 - id: "ap-southeast-5"
-  location: "Thailand"
+  location: "Malaysia"
   opt_in: true
   new: true
 - id: "ap-southeast-6"
@@ -49,7 +49,7 @@
   opt_in: true
   new: true
 - id: "ap-southeast-7"
-  location: "Vietnam"
+  location: "Thailand"
   opt_in: true
   new: true
 - id: "ca-central-1"

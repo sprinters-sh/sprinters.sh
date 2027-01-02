@@ -48,7 +48,7 @@ if your job runs on arm64, try a Graviton family first.
 An `n` at the end means a faster network, a `b` faster EBS volumes and a `z` a higher clock speed, all for a higher price.
 Most jobs don't need them, but they can be worth it if you already have reserved instances or a savings plan for one of these families.
 
-{% include tip.html text="Compare the prices of the most common families in every AWS region on the <a href=\"/docs/aws-regions#pricing\">AWS regions page</a>." %}
+{% include tip.html text="Compare the prices of every family in all AWS regions on the <a href=\"/docs/aws-regions#pricing\">AWS regions page</a>." %}
 
 {% include h2.html id="capabilities" text="Capabilities" %}
 

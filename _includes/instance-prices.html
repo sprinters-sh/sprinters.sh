@@ -1,0 +1,28 @@
+{% comment %}Compares the prices of an instance family in all regions, from _data/instance-prices.yml.
+Filled by initInstancePrices in sprinters.js, as a table for each of over 100 families would make the page huge.{% endcomment %}
+{%- assign vendors = "intel:Intel (x64),amd:AMD (x64),graviton:Graviton (arm64)" | split: "," -%}
+{%- assign families = site.data["instance-families"] | sort: "family" -%}
+<div class="instance-prices">
+    <select class="form-select w-auto mb-3" aria-label="Instance family" autocomplete="off">
+        {%- for v in vendors -%}
+        {%- assign kv = v | split: ":" %}
+        <optgroup label="{{ kv[1] }}">
+            {%- for f in families -%}{%- if f.vendor == kv[0] %}
+            <option{% if f.family == "m7i-flex" %} selected{% endif %}>{{ f.family }}</option>
+            {%- endif -%}{%- endfor %}
+        </optgroup>
+        {%- endfor %}
+    </select>
+    <table class="table mb-4 fs-7 border-dark-subtle table-sm table-hover">
+        <tbody>
+        {%- for region in site.data["aws-regions"] %}
+        <tr data-region="{{ region.id }}">
+            <td style="width: 120px" class="fw-bold">{{ region.id }}</td>
+            <td style="width: 60px"></td>
+            <td></td>
+        </tr>
+        {%- endfor %}
+        </tbody>
+    </table>
+    <script type="application/json">{{ site.data["instance-prices"] | jsonify }}</script>
+</div>

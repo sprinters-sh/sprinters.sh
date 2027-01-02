@@ -263,6 +263,46 @@ function initInstanceFamilies() {
     });
 }
 
+function initInstancePrices() {
+    const container = document.querySelector('.instance-prices');
+    if (!container) return;
+
+    const select = container.querySelector('select');
+    const rows = [...container.querySelectorAll('tr[data-region]')];
+    const prices = JSON.parse(container.querySelector('script').textContent);
+
+    function update() {
+        // 0 where the family isn't available
+        const family = prices[select.value];
+        const available = rows.map(row => family[row.dataset.region]).filter(price => price > 0);
+        const lowest = Math.min(...available);
+        const highest = Math.max(...available);
+
+        rows.forEach(row => {
+            const price = family[row.dataset.region];
+            const [region, difference, comparison] = row.cells;
+            const best = price === lowest;
+            region.classList.toggle('text-light', best);
+            region.classList.toggle('text-body-secondary', !best);
+            difference.className = best ? 'text-success-emphasis' : 'text-body-tertiary';
+            comparison.className = price > 0 ? '' : 'text-body-tertiary fst-italic';
+            if (price > 0) {
+                difference.textContent = best ? 'best' : `+${Math.round(price * 100 / lowest) - 100}%`;
+                const bar = document.createElement('div');
+                bar.className = `d-inline-block ${best ? 'bg-success' : 'bg-secondary'}`;
+                bar.style.cssText = `height: 5px; margin-bottom: 2px; width: ${price * 100 / highest}%`;
+                comparison.replaceChildren(bar);
+            } else {
+                difference.textContent = '';
+                comparison.textContent = 'not available in region';
+            }
+        });
+    }
+
+    select.addEventListener('change', update);
+    update();
+}
+
 document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll('h2[id],h3[id],h4[id]').forEach(function(link) {
         link.addEventListener('click', function() {
@@ -273,4 +313,5 @@ document.addEventListener("DOMContentLoaded", function () {
     initCopyToClipboard();
     initTooltips();
     initInstanceFamilies();
+    initInstancePrices();
 });
