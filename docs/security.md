@@ -198,6 +198,15 @@ To ensure a 100% clean environment for every job, each runner is launched using 
 The image is
 {% include external-link.html text="based on GitHub's official runner image" href="https://github.com/sprinters-sh/sprinters-images" %}.
 
+{% include h4.html id="isolation" text="Isolation" %}
+Every job has an EC2 instance of its own, which AWS isolates from all others. Within that instance, the steps of the job
+can use `sudo` and aren't isolated from each other.
+
+To speed up jobs, the kernel of the runner therefore runs without CPU vulnerability mitigations (`mitigations=off`).
+This doesn't weaken the isolation between instances. However, if your job runs code you don't trust in a sandbox of its own,
+e.g. in a container or a nested VM, that sandbox offers less protection against attacks like Spectre.
+Run such code in a separate job instead.
+
 {% include h4.html id="ingress" text="Network Ingress" %}
 The runner doesn't listen on any ports.
 
