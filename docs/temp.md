@@ -99,7 +99,8 @@ If your utilization is low, you can safely reduce the size in your label to save
 
 {% include h4.html id="gp3-performance" text="Performance Tuning" %}
 
-You can fine-tune your `gp3` performance and costs by specifying IOPS (between `3000` and `16000`) and throughput (between `125` and `1000` MiB/s).
+You can fine-tune your `gp3` performance and costs by specifying IOPS (between `3000` and `80000`) and throughput (between `125` and `2000` MiB/s).
+AWS allows up to 500 IOPS per GiB and 0.25 MiB/s per IOPS: a `16` GiB volume supports up to `8000` IOPS, which are enough for `2000` MiB/s.
 
 For example, a `gp3` volume of `100` GiB with `4000` IOPS and 750 MiB/s throughput can be specified as follows:
 {: .mb-1 }

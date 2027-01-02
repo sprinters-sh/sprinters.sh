@@ -270,12 +270,12 @@ Only `gp3` volumes are supported for now.
 
 {% include h4.html text="IOPS" %}
 
-Between `3000` and `16000` IOPS are supported, depending on the size of the volume.
+Between `3000` and `80000` IOPS are supported, depending on the size of the volume.
 Use `max` for the maximum number of IOPS for the current volume size.
 
 {% include h4.html text="Throughput" %}
 
-Between `125` and `1000` MiB/s are supported, depending on the number of IOPS of the volume.
+Between `125` and `2000` MiB/s are supported, depending on the number of IOPS of the volume.
 Use `max` for the maximum throughput for the current number of IOPS.
 
 {% include h4.html text="Examples" %}
