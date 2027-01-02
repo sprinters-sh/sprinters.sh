@@ -85,6 +85,18 @@ Caches with many small files take longer to unpack, whichever cache they come fr
 
 The download alone reached 806 to 845 MB/s from S3 on the larger and 459 to 485 MB/s on the smaller instance type.
 
+{% include h3.html id="disk" text="Larger caches need a faster disk" %}
+
+With several GB, the disk becomes the bottleneck: a `gp3` volume only writes 125 MiB/s by default. Restoring a 4 GiB cache
+from S3 on an `m8a.2xlarge` took:
+
+| [Temp storage](/docs/temp) | Label | Time |
++-|-|-+
+| `gp3` with the default performance | | 26s |
+| `gp3` with 600 MiB/s | `temp=gp3/32/3000/600` | 9s |
+| `zram` | `temp=zram/14` | 7s |
+{: .table }
+
 {% include h2.html id="access" text="Who can access which cache" %}
 
 The same rules as for {% include external-link.html text="GitHub's cache" href="https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching" %} apply,
