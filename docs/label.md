@@ -185,7 +185,7 @@ _aws-instance-type_
 In the few regions without them, a [similar instance type](/docs/instances#choosing) with the same number of vCPUs and amount of RAM.
 
 {% include h4.html text="Supported Instance Types" %}
-Sprinters supports **{% include instance-count.html %} different EC2 instance types**, across all modern generations of the `m`, `c`, `r` and `t` families,
+Sprinters supports **{% include instance-count.html %} different EC2 instance types**, across all modern generations of the `m`, `c`, `r`, `t`, `i` and `z` families,
 using either **x64** (Intel and AMD) or **arm64** (AWS Graviton) processors, with or without ephemeral storage.
 
 Pick the one that best suits your needs from the [complete list of supported instance types](/docs/instances#types).

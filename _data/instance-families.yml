@@ -72,6 +72,23 @@
   nvme: true
   kvm: false
 
+- family: "c5n"
+  vendor: "intel"
+  category: "c"
+  generation: 5
+  sizes:
+    - { name: "large", vcpus: 2, ram: 5.25 }
+    - { name: "xlarge", vcpus: 4, ram: 10.5 }
+    - { name: "2xlarge", vcpus: 8, ram: 21 }
+    - { name: "4xlarge", vcpus: 16, ram: 42 }
+    - { name: "9xlarge", vcpus: 36, ram: 96 }
+    - { name: "18xlarge", vcpus: 72, ram: 192 }
+  vcpus: [2, 72]
+  ram: [5.25, 192]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "c6a"
   vendor: "amd"
   category: "c"
@@ -128,6 +145,25 @@
   nvme: true
   kvm: false
 
+- family: "c6gn"
+  vendor: "graviton"
+  category: "c"
+  generation: 6
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 2 }
+    - { name: "large", vcpus: 2, ram: 4 }
+    - { name: "xlarge", vcpus: 4, ram: 8 }
+    - { name: "2xlarge", vcpus: 8, ram: 16 }
+    - { name: "4xlarge", vcpus: 16, ram: 32 }
+    - { name: "8xlarge", vcpus: 32, ram: 64 }
+    - { name: "12xlarge", vcpus: 48, ram: 96 }
+    - { name: "16xlarge", vcpus: 64, ram: 128 }
+  vcpus: [1, 64]
+  ram: [2, 128]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "c6i"
   vendor: "intel"
   category: "c"
@@ -165,6 +201,26 @@
   ram: [4, 256]
   nvme: true
   kvm: false
+
+- family: "c6in"
+  vendor: "intel"
+  category: "c"
+  generation: 6
+  sizes:
+    - { name: "large", vcpus: 2, ram: 4 }
+    - { name: "xlarge", vcpus: 4, ram: 8 }
+    - { name: "2xlarge", vcpus: 8, ram: 16 }
+    - { name: "4xlarge", vcpus: 16, ram: 32 }
+    - { name: "8xlarge", vcpus: 32, ram: 64 }
+    - { name: "12xlarge", vcpus: 48, ram: 96 }
+    - { name: "16xlarge", vcpus: 64, ram: 128 }
+    - { name: "24xlarge", vcpus: 96, ram: 192 }
+    - { name: "32xlarge", vcpus: 128, ram: 256 }
+  vcpus: [2, 128]
+  ram: [4, 256]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "c7a"
   vendor: "amd"
@@ -222,6 +278,25 @@
   ram: [2, 128]
   nvme: true
   kvm: false
+
+- family: "c7gn"
+  vendor: "graviton"
+  category: "c"
+  generation: 7
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 2 }
+    - { name: "large", vcpus: 2, ram: 4 }
+    - { name: "xlarge", vcpus: 4, ram: 8 }
+    - { name: "2xlarge", vcpus: 8, ram: 16 }
+    - { name: "4xlarge", vcpus: 16, ram: 32 }
+    - { name: "8xlarge", vcpus: 32, ram: 64 }
+    - { name: "12xlarge", vcpus: 48, ram: 96 }
+    - { name: "16xlarge", vcpus: 64, ram: 128 }
+  vcpus: [1, 64]
+  ram: [2, 128]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "c7i"
   vendor: "intel"
@@ -299,6 +374,27 @@
   nvme: false
   kvm: false
 
+- family: "c8gb"
+  vendor: "graviton"
+  category: "c"
+  generation: 8
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 2 }
+    - { name: "large", vcpus: 2, ram: 4 }
+    - { name: "xlarge", vcpus: 4, ram: 8 }
+    - { name: "2xlarge", vcpus: 8, ram: 16 }
+    - { name: "4xlarge", vcpus: 16, ram: 32 }
+    - { name: "8xlarge", vcpus: 32, ram: 64 }
+    - { name: "12xlarge", vcpus: 48, ram: 96 }
+    - { name: "16xlarge", vcpus: 64, ram: 128 }
+    - { name: "24xlarge", vcpus: 96, ram: 192 }
+    - { name: "48xlarge", vcpus: 192, ram: 384 }
+  vcpus: [1, 192]
+  ram: [2, 384]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "c8gd"
   vendor: "graviton"
   category: "c"
@@ -318,6 +414,27 @@
   ram: [2, 384]
   nvme: true
   kvm: false
+
+- family: "c8gn"
+  vendor: "graviton"
+  category: "c"
+  generation: 8
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 2 }
+    - { name: "large", vcpus: 2, ram: 4 }
+    - { name: "xlarge", vcpus: 4, ram: 8 }
+    - { name: "2xlarge", vcpus: 8, ram: 16 }
+    - { name: "4xlarge", vcpus: 16, ram: 32 }
+    - { name: "8xlarge", vcpus: 32, ram: 64 }
+    - { name: "12xlarge", vcpus: 48, ram: 96 }
+    - { name: "16xlarge", vcpus: 64, ram: 128 }
+    - { name: "24xlarge", vcpus: 96, ram: 192 }
+    - { name: "48xlarge", vcpus: 192, ram: 384 }
+  vcpus: [1, 192]
+  ram: [2, 384]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "c8i"
   vendor: "intel"
@@ -357,6 +474,28 @@
   nvme: false
   kvm: true
 
+- family: "c8ib"
+  vendor: "intel"
+  category: "c"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 4 }
+    - { name: "xlarge", vcpus: 4, ram: 8 }
+    - { name: "2xlarge", vcpus: 8, ram: 16 }
+    - { name: "4xlarge", vcpus: 16, ram: 32 }
+    - { name: "8xlarge", vcpus: 32, ram: 64 }
+    - { name: "12xlarge", vcpus: 48, ram: 96 }
+    - { name: "16xlarge", vcpus: 64, ram: 128 }
+    - { name: "24xlarge", vcpus: 96, ram: 192 }
+    - { name: "32xlarge", vcpus: 128, ram: 256 }
+    - { name: "48xlarge", vcpus: 192, ram: 384 }
+    - { name: "96xlarge", vcpus: 384, ram: 768 }
+  vcpus: [2, 384]
+  ram: [4, 768]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "c8id"
   vendor: "intel"
   category: "c"
@@ -377,6 +516,45 @@
   ram: [4, 768]
   nvme: true
   kvm: true
+
+- family: "c8in"
+  vendor: "intel"
+  category: "c"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 4 }
+    - { name: "xlarge", vcpus: 4, ram: 8 }
+    - { name: "2xlarge", vcpus: 8, ram: 16 }
+    - { name: "4xlarge", vcpus: 16, ram: 32 }
+    - { name: "8xlarge", vcpus: 32, ram: 64 }
+    - { name: "12xlarge", vcpus: 48, ram: 96 }
+    - { name: "16xlarge", vcpus: 64, ram: 128 }
+    - { name: "24xlarge", vcpus: 96, ram: 192 }
+    - { name: "32xlarge", vcpus: 128, ram: 256 }
+    - { name: "48xlarge", vcpus: 192, ram: 384 }
+    - { name: "96xlarge", vcpus: 384, ram: 768 }
+  vcpus: [2, 384]
+  ram: [4, 768]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
+- family: "c8ine"
+  vendor: "intel"
+  category: "c"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 4 }
+    - { name: "xlarge", vcpus: 4, ram: 8 }
+    - { name: "2xlarge", vcpus: 8, ram: 16 }
+    - { name: "4xlarge", vcpus: 16, ram: 32 }
+    - { name: "8xlarge", vcpus: 32, ram: 64 }
+    - { name: "12xlarge", vcpus: 48, ram: 96 }
+  vcpus: [2, 48]
+  ram: [4, 96]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "c9g"
   vendor: "graviton"
@@ -417,6 +595,215 @@
   ram: [2, 384]
   nvme: true
   kvm: false
+
+- family: "i3en"
+  vendor: "intel"
+  category: "i"
+  generation: 3
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 1164 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 2328 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 2328 }
+    - { name: "3xlarge", vcpus: 12, ram: 96, nvme: 6984 }
+    - { name: "6xlarge", vcpus: 24, ram: 192, nvme: 6984 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 6984 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 6984 }
+  vcpus: [2, 96]
+  ram: [16, 768]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "i4g"
+  vendor: "graviton"
+  category: "i"
+  generation: 4
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 435 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 872 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 1746 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 3492 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 3492 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 3492 }
+  vcpus: [2, 64]
+  ram: [16, 512]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "i4i"
+  vendor: "intel"
+  category: "i"
+  generation: 4
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 435 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 872 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 1746 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 3492 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 3492 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 3492 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 3492 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 3492 }
+    - { name: "32xlarge", vcpus: 128, ram: 1024, nvme: 3492 }
+  vcpus: [2, 128]
+  ram: [16, 1024]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "i7i"
+  vendor: "intel"
+  category: "i"
+  generation: 7
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 435 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 872 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 1746 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 3492 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 3492 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 3492 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 3492 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 3492 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536, nvme: 3492 }
+  vcpus: [2, 192]
+  ram: [16, 1536]
+  nvme: true
+  kvm: true
+  added: "2027-01-02"
+
+- family: "i7ie"
+  vendor: "intel"
+  category: "i"
+  generation: 7
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 1164 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 2328 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 2328 }
+    - { name: "3xlarge", vcpus: 12, ram: 96, nvme: 6984 }
+    - { name: "6xlarge", vcpus: 24, ram: 192, nvme: 6984 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 6984 }
+    - { name: "18xlarge", vcpus: 72, ram: 576, nvme: 6984 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 6984 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536, nvme: 6984 }
+  vcpus: [2, 192]
+  ram: [16, 1536]
+  nvme: true
+  kvm: true
+  added: "2027-01-02"
+
+- family: "i8g"
+  vendor: "graviton"
+  category: "i"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 435 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 872 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 1746 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 3492 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 3492 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 3492 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 3492 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 3492 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536, nvme: 3492 }
+  vcpus: [2, 192]
+  ram: [16, 1536]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "i8ge"
+  vendor: "graviton"
+  category: "i"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 1164 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 2328 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 2328 }
+    - { name: "3xlarge", vcpus: 12, ram: 96, nvme: 6984 }
+    - { name: "6xlarge", vcpus: 24, ram: 192, nvme: 6984 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 6984 }
+    - { name: "18xlarge", vcpus: 72, ram: 576, nvme: 6984 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 6984 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536, nvme: 6984 }
+  vcpus: [2, 192]
+  ram: [16, 1536]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "i9g"
+  vendor: "graviton"
+  category: "i"
+  generation: 9
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 435 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 872 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 1746 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 1746 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 1746 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 5238 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 1746 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 5238 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536, nvme: 5238 }
+  vcpus: [2, 192]
+  ram: [16, 1536]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "i9ge"
+  vendor: "graviton"
+  category: "i"
+  generation: 9
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 1164 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 2328 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 2328 }
+    - { name: "3xlarge", vcpus: 12, ram: 96, nvme: 6984 }
+    - { name: "6xlarge", vcpus: 24, ram: 192, nvme: 6984 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 6984 }
+    - { name: "18xlarge", vcpus: 72, ram: 576, nvme: 6984 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 6984 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536, nvme: 13969 }
+  vcpus: [2, 192]
+  ram: [16, 1536]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "im4gn"
+  vendor: "graviton"
+  category: "i"
+  generation: 4
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8, nvme: 872 }
+    - { name: "xlarge", vcpus: 4, ram: 16, nvme: 1746 }
+    - { name: "2xlarge", vcpus: 8, ram: 32, nvme: 3492 }
+    - { name: "4xlarge", vcpus: 16, ram: 64, nvme: 6984 }
+    - { name: "8xlarge", vcpus: 32, ram: 128, nvme: 6984 }
+    - { name: "16xlarge", vcpus: 64, ram: 256, nvme: 6984 }
+  vcpus: [2, 64]
+  ram: [8, 256]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "is4gen"
+  vendor: "graviton"
+  category: "i"
+  generation: 4
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 6, nvme: 872 }
+    - { name: "large", vcpus: 2, ram: 12, nvme: 1746 }
+    - { name: "xlarge", vcpus: 4, ram: 24, nvme: 3492 }
+    - { name: "2xlarge", vcpus: 8, ram: 48, nvme: 6984 }
+    - { name: "4xlarge", vcpus: 16, ram: 96, nvme: 6984 }
+    - { name: "8xlarge", vcpus: 32, ram: 192, nvme: 6984 }
+  vcpus: [1, 32]
+  ram: [6, 192]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
 
 - family: "m5"
   vendor: "intel"
@@ -489,6 +876,61 @@
   ram: [8, 384]
   nvme: true
   kvm: false
+
+- family: "m5dn"
+  vendor: "intel"
+  category: "m"
+  generation: 5
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8, nvme: 69 }
+    - { name: "xlarge", vcpus: 4, ram: 16, nvme: 139 }
+    - { name: "2xlarge", vcpus: 8, ram: 32, nvme: 279 }
+    - { name: "4xlarge", vcpus: 16, ram: 64, nvme: 279 }
+    - { name: "8xlarge", vcpus: 32, ram: 128, nvme: 558 }
+    - { name: "12xlarge", vcpus: 48, ram: 192, nvme: 838 }
+    - { name: "16xlarge", vcpus: 64, ram: 256, nvme: 558 }
+    - { name: "24xlarge", vcpus: 96, ram: 384, nvme: 838 }
+  vcpus: [2, 96]
+  ram: [8, 384]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "m5n"
+  vendor: "intel"
+  category: "m"
+  generation: 5
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "2xlarge", vcpus: 8, ram: 32 }
+    - { name: "4xlarge", vcpus: 16, ram: 64 }
+    - { name: "8xlarge", vcpus: 32, ram: 128 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+    - { name: "16xlarge", vcpus: 64, ram: 256 }
+    - { name: "24xlarge", vcpus: 96, ram: 384 }
+  vcpus: [2, 96]
+  ram: [8, 384]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
+- family: "m5zn"
+  vendor: "intel"
+  category: "m"
+  generation: 5
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "2xlarge", vcpus: 8, ram: 32 }
+    - { name: "3xlarge", vcpus: 12, ram: 48 }
+    - { name: "6xlarge", vcpus: 24, ram: 96 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+  vcpus: [2, 48]
+  ram: [8, 192]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "m6a"
   vendor: "amd"
@@ -583,6 +1025,46 @@
   ram: [8, 512]
   nvme: true
   kvm: false
+
+- family: "m6idn"
+  vendor: "intel"
+  category: "m"
+  generation: 6
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8, nvme: 109 }
+    - { name: "xlarge", vcpus: 4, ram: 16, nvme: 220 }
+    - { name: "2xlarge", vcpus: 8, ram: 32, nvme: 441 }
+    - { name: "4xlarge", vcpus: 16, ram: 64, nvme: 884 }
+    - { name: "8xlarge", vcpus: 32, ram: 128, nvme: 1769 }
+    - { name: "12xlarge", vcpus: 48, ram: 192, nvme: 1327 }
+    - { name: "16xlarge", vcpus: 64, ram: 256, nvme: 1769 }
+    - { name: "24xlarge", vcpus: 96, ram: 384, nvme: 1327 }
+    - { name: "32xlarge", vcpus: 128, ram: 512, nvme: 1769 }
+  vcpus: [2, 128]
+  ram: [8, 512]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "m6in"
+  vendor: "intel"
+  category: "m"
+  generation: 6
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "2xlarge", vcpus: 8, ram: 32 }
+    - { name: "4xlarge", vcpus: 16, ram: 64 }
+    - { name: "8xlarge", vcpus: 32, ram: 128 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+    - { name: "16xlarge", vcpus: 64, ram: 256 }
+    - { name: "24xlarge", vcpus: 96, ram: 384 }
+    - { name: "32xlarge", vcpus: 128, ram: 512 }
+  vcpus: [2, 128]
+  ram: [8, 512]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "m7a"
   vendor: "amd"
@@ -697,6 +1179,24 @@
   nvme: false
   kvm: false
 
+- family: "m8azn"
+  vendor: "amd"
+  category: "m"
+  generation: 8
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 4 }
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "3xlarge", vcpus: 12, ram: 48 }
+    - { name: "6xlarge", vcpus: 24, ram: 96 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+    - { name: "24xlarge", vcpus: 96, ram: 384 }
+  vcpus: [1, 96]
+  ram: [4, 384]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "m8g"
   vendor: "graviton"
   category: "m"
@@ -717,6 +1217,27 @@
   nvme: false
   kvm: false
 
+- family: "m8gb"
+  vendor: "graviton"
+  category: "m"
+  generation: 8
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 4 }
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "2xlarge", vcpus: 8, ram: 32 }
+    - { name: "4xlarge", vcpus: 16, ram: 64 }
+    - { name: "8xlarge", vcpus: 32, ram: 128 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+    - { name: "16xlarge", vcpus: 64, ram: 256 }
+    - { name: "24xlarge", vcpus: 96, ram: 384 }
+    - { name: "48xlarge", vcpus: 192, ram: 768 }
+  vcpus: [1, 192]
+  ram: [4, 768]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "m8gd"
   vendor: "graviton"
   category: "m"
@@ -736,6 +1257,27 @@
   ram: [4, 768]
   nvme: true
   kvm: false
+
+- family: "m8gn"
+  vendor: "graviton"
+  category: "m"
+  generation: 8
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 4 }
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "2xlarge", vcpus: 8, ram: 32 }
+    - { name: "4xlarge", vcpus: 16, ram: 64 }
+    - { name: "8xlarge", vcpus: 32, ram: 128 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+    - { name: "16xlarge", vcpus: 64, ram: 256 }
+    - { name: "24xlarge", vcpus: 96, ram: 384 }
+    - { name: "48xlarge", vcpus: 192, ram: 768 }
+  vcpus: [1, 192]
+  ram: [4, 768]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "m8i"
   vendor: "intel"
@@ -775,6 +1317,28 @@
   nvme: false
   kvm: true
 
+- family: "m8ib"
+  vendor: "intel"
+  category: "m"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "2xlarge", vcpus: 8, ram: 32 }
+    - { name: "4xlarge", vcpus: 16, ram: 64 }
+    - { name: "8xlarge", vcpus: 32, ram: 128 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+    - { name: "16xlarge", vcpus: 64, ram: 256 }
+    - { name: "24xlarge", vcpus: 96, ram: 384 }
+    - { name: "32xlarge", vcpus: 128, ram: 512 }
+    - { name: "48xlarge", vcpus: 192, ram: 768 }
+    - { name: "96xlarge", vcpus: 384, ram: 1536 }
+  vcpus: [2, 384]
+  ram: [8, 1536]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "m8id"
   vendor: "intel"
   category: "m"
@@ -795,6 +1359,89 @@
   ram: [8, 1536]
   nvme: true
   kvm: true
+
+- family: "m8idb"
+  vendor: "intel"
+  category: "m"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8, nvme: 109 }
+    - { name: "xlarge", vcpus: 4, ram: 16, nvme: 220 }
+    - { name: "2xlarge", vcpus: 8, ram: 32, nvme: 441 }
+    - { name: "4xlarge", vcpus: 16, ram: 64, nvme: 884 }
+    - { name: "8xlarge", vcpus: 32, ram: 128, nvme: 1769 }
+    - { name: "12xlarge", vcpus: 48, ram: 192, nvme: 2654 }
+    - { name: "16xlarge", vcpus: 64, ram: 256, nvme: 3539 }
+    - { name: "24xlarge", vcpus: 96, ram: 384, nvme: 2654 }
+    - { name: "32xlarge", vcpus: 128, ram: 512, nvme: 3539 }
+    - { name: "48xlarge", vcpus: 192, ram: 768, nvme: 3539 }
+    - { name: "96xlarge", vcpus: 384, ram: 1536, nvme: 3539 }
+  vcpus: [2, 384]
+  ram: [8, 1536]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "m8idn"
+  vendor: "intel"
+  category: "m"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8, nvme: 109 }
+    - { name: "xlarge", vcpus: 4, ram: 16, nvme: 220 }
+    - { name: "2xlarge", vcpus: 8, ram: 32, nvme: 441 }
+    - { name: "4xlarge", vcpus: 16, ram: 64, nvme: 884 }
+    - { name: "8xlarge", vcpus: 32, ram: 128, nvme: 1769 }
+    - { name: "12xlarge", vcpus: 48, ram: 192, nvme: 2654 }
+    - { name: "16xlarge", vcpus: 64, ram: 256, nvme: 3539 }
+    - { name: "24xlarge", vcpus: 96, ram: 384, nvme: 2654 }
+    - { name: "32xlarge", vcpus: 128, ram: 512, nvme: 3539 }
+    - { name: "48xlarge", vcpus: 192, ram: 768, nvme: 3539 }
+    - { name: "96xlarge", vcpus: 384, ram: 1536, nvme: 3539 }
+  vcpus: [2, 384]
+  ram: [8, 1536]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "m8in"
+  vendor: "intel"
+  category: "m"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "2xlarge", vcpus: 8, ram: 32 }
+    - { name: "4xlarge", vcpus: 16, ram: 64 }
+    - { name: "8xlarge", vcpus: 32, ram: 128 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+    - { name: "16xlarge", vcpus: 64, ram: 256 }
+    - { name: "24xlarge", vcpus: 96, ram: 384 }
+    - { name: "32xlarge", vcpus: 128, ram: 512 }
+    - { name: "48xlarge", vcpus: 192, ram: 768 }
+    - { name: "96xlarge", vcpus: 384, ram: 1536 }
+  vcpus: [2, 384]
+  ram: [8, 1536]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
+- family: "m8ine"
+  vendor: "intel"
+  category: "m"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 8 }
+    - { name: "xlarge", vcpus: 4, ram: 16 }
+    - { name: "2xlarge", vcpus: 8, ram: 32 }
+    - { name: "4xlarge", vcpus: 16, ram: 64 }
+    - { name: "8xlarge", vcpus: 32, ram: 128 }
+    - { name: "12xlarge", vcpus: 48, ram: 192 }
+  vcpus: [2, 48]
+  ram: [8, 192]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "m9g"
   vendor: "graviton"
@@ -890,6 +1537,25 @@
   nvme: true
   kvm: false
 
+- family: "r5b"
+  vendor: "intel"
+  category: "r"
+  generation: 5
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16 }
+    - { name: "xlarge", vcpus: 4, ram: 32 }
+    - { name: "2xlarge", vcpus: 8, ram: 64 }
+    - { name: "4xlarge", vcpus: 16, ram: 128 }
+    - { name: "8xlarge", vcpus: 32, ram: 256 }
+    - { name: "12xlarge", vcpus: 48, ram: 384 }
+    - { name: "16xlarge", vcpus: 64, ram: 512 }
+    - { name: "24xlarge", vcpus: 96, ram: 768 }
+  vcpus: [2, 96]
+  ram: [16, 768]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "r5d"
   vendor: "intel"
   category: "r"
@@ -907,6 +1573,44 @@
   ram: [16, 768]
   nvme: true
   kvm: false
+
+- family: "r5dn"
+  vendor: "intel"
+  category: "r"
+  generation: 5
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 69 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 139 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 279 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 279 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 558 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 838 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 558 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 838 }
+  vcpus: [2, 96]
+  ram: [16, 768]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "r5n"
+  vendor: "intel"
+  category: "r"
+  generation: 5
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16 }
+    - { name: "xlarge", vcpus: 4, ram: 32 }
+    - { name: "2xlarge", vcpus: 8, ram: 64 }
+    - { name: "4xlarge", vcpus: 16, ram: 128 }
+    - { name: "8xlarge", vcpus: 32, ram: 256 }
+    - { name: "12xlarge", vcpus: 48, ram: 384 }
+    - { name: "16xlarge", vcpus: 64, ram: 512 }
+    - { name: "24xlarge", vcpus: 96, ram: 768 }
+  vcpus: [2, 96]
+  ram: [16, 768]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "r6a"
   vendor: "amd"
@@ -1002,6 +1706,46 @@
   nvme: true
   kvm: false
 
+- family: "r6idn"
+  vendor: "intel"
+  category: "r"
+  generation: 6
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 109 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 220 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 441 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 884 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 1769 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 1327 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 1769 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 1327 }
+    - { name: "32xlarge", vcpus: 128, ram: 1024, nvme: 1769 }
+  vcpus: [2, 128]
+  ram: [16, 1024]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "r6in"
+  vendor: "intel"
+  category: "r"
+  generation: 6
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16 }
+    - { name: "xlarge", vcpus: 4, ram: 32 }
+    - { name: "2xlarge", vcpus: 8, ram: 64 }
+    - { name: "4xlarge", vcpus: 16, ram: 128 }
+    - { name: "8xlarge", vcpus: 32, ram: 256 }
+    - { name: "12xlarge", vcpus: 48, ram: 384 }
+    - { name: "16xlarge", vcpus: 64, ram: 512 }
+    - { name: "24xlarge", vcpus: 96, ram: 768 }
+    - { name: "32xlarge", vcpus: 128, ram: 1024 }
+  vcpus: [2, 128]
+  ram: [16, 1024]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "r7a"
   vendor: "amd"
   category: "r"
@@ -1078,6 +1822,25 @@
   nvme: false
   kvm: true
 
+- family: "r7iz"
+  vendor: "intel"
+  category: "r"
+  generation: 7
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16 }
+    - { name: "xlarge", vcpus: 4, ram: 32 }
+    - { name: "2xlarge", vcpus: 8, ram: 64 }
+    - { name: "4xlarge", vcpus: 16, ram: 128 }
+    - { name: "8xlarge", vcpus: 32, ram: 256 }
+    - { name: "12xlarge", vcpus: 48, ram: 384 }
+    - { name: "16xlarge", vcpus: 64, ram: 512 }
+    - { name: "32xlarge", vcpus: 128, ram: 1024 }
+  vcpus: [2, 128]
+  ram: [16, 1024]
+  nvme: false
+  kvm: true
+  added: "2027-01-02"
+
 - family: "r8a"
   vendor: "amd"
   category: "r"
@@ -1118,6 +1881,27 @@
   nvme: false
   kvm: false
 
+- family: "r8gb"
+  vendor: "graviton"
+  category: "r"
+  generation: 8
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 8 }
+    - { name: "large", vcpus: 2, ram: 16 }
+    - { name: "xlarge", vcpus: 4, ram: 32 }
+    - { name: "2xlarge", vcpus: 8, ram: 64 }
+    - { name: "4xlarge", vcpus: 16, ram: 128 }
+    - { name: "8xlarge", vcpus: 32, ram: 256 }
+    - { name: "12xlarge", vcpus: 48, ram: 384 }
+    - { name: "16xlarge", vcpus: 64, ram: 512 }
+    - { name: "24xlarge", vcpus: 96, ram: 768 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536 }
+  vcpus: [1, 192]
+  ram: [8, 1536]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "r8gd"
   vendor: "graviton"
   category: "r"
@@ -1137,6 +1921,27 @@
   ram: [8, 1536]
   nvme: true
   kvm: false
+
+- family: "r8gn"
+  vendor: "graviton"
+  category: "r"
+  generation: 8
+  sizes:
+    - { name: "medium", vcpus: 1, ram: 8 }
+    - { name: "large", vcpus: 2, ram: 16 }
+    - { name: "xlarge", vcpus: 4, ram: 32 }
+    - { name: "2xlarge", vcpus: 8, ram: 64 }
+    - { name: "4xlarge", vcpus: 16, ram: 128 }
+    - { name: "8xlarge", vcpus: 32, ram: 256 }
+    - { name: "12xlarge", vcpus: 48, ram: 384 }
+    - { name: "16xlarge", vcpus: 64, ram: 512 }
+    - { name: "24xlarge", vcpus: 96, ram: 768 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536 }
+  vcpus: [1, 192]
+  ram: [8, 1536]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "r8i"
   vendor: "intel"
@@ -1176,6 +1981,28 @@
   nvme: false
   kvm: true
 
+- family: "r8ib"
+  vendor: "intel"
+  category: "r"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16 }
+    - { name: "xlarge", vcpus: 4, ram: 32 }
+    - { name: "2xlarge", vcpus: 8, ram: 64 }
+    - { name: "4xlarge", vcpus: 16, ram: 128 }
+    - { name: "8xlarge", vcpus: 32, ram: 256 }
+    - { name: "12xlarge", vcpus: 48, ram: 384 }
+    - { name: "16xlarge", vcpus: 64, ram: 512 }
+    - { name: "24xlarge", vcpus: 96, ram: 768 }
+    - { name: "32xlarge", vcpus: 128, ram: 1024 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536 }
+    - { name: "96xlarge", vcpus: 384, ram: 3072 }
+  vcpus: [2, 384]
+  ram: [16, 3072]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
+
 - family: "r8id"
   vendor: "intel"
   category: "r"
@@ -1196,6 +2023,72 @@
   ram: [16, 3072]
   nvme: true
   kvm: true
+
+- family: "r8idb"
+  vendor: "intel"
+  category: "r"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 109 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 220 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 441 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 884 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 1769 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 2654 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 3539 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 2654 }
+    - { name: "32xlarge", vcpus: 128, ram: 1024, nvme: 3539 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536, nvme: 3539 }
+    - { name: "96xlarge", vcpus: 384, ram: 3072, nvme: 3539 }
+  vcpus: [2, 384]
+  ram: [16, 3072]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "r8idn"
+  vendor: "intel"
+  category: "r"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 109 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 220 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 441 }
+    - { name: "4xlarge", vcpus: 16, ram: 128, nvme: 884 }
+    - { name: "8xlarge", vcpus: 32, ram: 256, nvme: 1769 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 2654 }
+    - { name: "16xlarge", vcpus: 64, ram: 512, nvme: 3539 }
+    - { name: "24xlarge", vcpus: 96, ram: 768, nvme: 2654 }
+    - { name: "32xlarge", vcpus: 128, ram: 1024, nvme: 3539 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536, nvme: 3539 }
+    - { name: "96xlarge", vcpus: 384, ram: 3072, nvme: 3539 }
+  vcpus: [2, 384]
+  ram: [16, 3072]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"
+
+- family: "r8in"
+  vendor: "intel"
+  category: "r"
+  generation: 8
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16 }
+    - { name: "xlarge", vcpus: 4, ram: 32 }
+    - { name: "2xlarge", vcpus: 8, ram: 64 }
+    - { name: "4xlarge", vcpus: 16, ram: 128 }
+    - { name: "8xlarge", vcpus: 32, ram: 256 }
+    - { name: "12xlarge", vcpus: 48, ram: 384 }
+    - { name: "16xlarge", vcpus: 64, ram: 512 }
+    - { name: "24xlarge", vcpus: 96, ram: 768 }
+    - { name: "32xlarge", vcpus: 128, ram: 1024 }
+    - { name: "48xlarge", vcpus: 192, ram: 1536 }
+    - { name: "96xlarge", vcpus: 384, ram: 3072 }
+  vcpus: [2, 384]
+  ram: [16, 3072]
+  nvme: false
+  kvm: false
+  added: "2027-01-02"
 
 - family: "r9g"
   vendor: "graviton"
@@ -1316,3 +2209,20 @@
   nvme: false
   kvm: false
   added: "2026-11-23"
+
+- family: "z1d"
+  vendor: "intel"
+  category: "r"
+  generation: 1
+  sizes:
+    - { name: "large", vcpus: 2, ram: 16, nvme: 69 }
+    - { name: "xlarge", vcpus: 4, ram: 32, nvme: 139 }
+    - { name: "2xlarge", vcpus: 8, ram: 64, nvme: 279 }
+    - { name: "3xlarge", vcpus: 12, ram: 96, nvme: 419 }
+    - { name: "6xlarge", vcpus: 24, ram: 192, nvme: 838 }
+    - { name: "12xlarge", vcpus: 48, ram: 384, nvme: 838 }
+  vcpus: [2, 48]
+  ram: [16, 384]
+  nvme: true
+  kvm: false
+  added: "2027-01-02"

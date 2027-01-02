@@ -5,7 +5,7 @@ title: "Instances"
 
 Every Sprinters-powered job runs on its own EC2 instance in your AWS account.
 You can choose from **{% include instance-count.html %} instance types**, across all modern generations of the
-`c`, `m`, `r` and `t` families, with **x64** (Intel and AMD) or **arm64** (AWS Graviton) processors.
+`c`, `m`, `r`, `t`, `i` and `z` families, with **x64** (Intel and AMD) or **arm64** (AWS Graviton) processors.
 
 {% include h2.html id="default" text="Defaults" %}
 
@@ -38,12 +38,17 @@ The family's letter determines its ratio of vCPUs to GiB of RAM, and the size mu
 - `m` (general-purpose): 1:4, like GitHub-hosted runners, and a great place to start
 - `r` (memory-optimized): 1:8, for jobs that need lots of memory, such as large test suites or databases
 - `t` (burstable): for light jobs that only need their full CPU for short bursts, as AWS charges extra for using more than a baseline (30% for `t3.large`)
+- `i` (storage-optimized): mostly 1:8, with a large local NVMe disk, for jobs that read and write a lot, such as big Docker builds
+- `z` (high frequency): 1:8, an older family with a high clock speed
 
 The number in the family is its generation: newer generations are faster, and usually cost about the same.
 Families ending in `g` run on AWS Graviton, which is generally cheaper for the same performance:
 if your job runs on arm64, try a Graviton family first.
 
-{% include tip.html text="Compare the prices of every family in every AWS region on the <a href=\"/docs/aws-regions#pricing\">AWS regions page</a>." %}
+An `n` at the end means a faster network, a `b` faster EBS volumes and a `z` a higher clock speed, all for a higher price.
+Most jobs don't need them, but they can be worth it if you already have reserved instances or a savings plan for one of these families.
+
+{% include tip.html text="Compare the prices of the most common families in every AWS region on the <a href=\"/docs/aws-regions#pricing\">AWS regions page</a>." %}
 
 {% include h2.html id="capabilities" text="Capabilities" %}
 
@@ -51,7 +56,7 @@ All instances can use EBS volumes. However, some instance families also have acc
 
 {% include h3.html id="storage" text="NVMe" %}
 
-The families ending in `d` in the table below also come with their own much faster internal ephemeral **NVMe** storage.
+The `i` families and those with **NVMe** in the table below also come with their own much faster internal ephemeral **NVMe** storage.
 
 Sprinters automatically uses the first NVMe volume as [temp storage](/docs/temp), giving you higher performance while sparing you the EBS cost at the same time.
 

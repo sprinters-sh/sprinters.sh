@@ -7,7 +7,7 @@ Filtered and sorted client-side by initInstanceFamilies in sprinters.js.{% endco
     </div>
     <div class="col-auto">
         <div class="btn-group btn-group-sm" role="group" aria-label="Type">
-            {%- assign categories = "c:Compute,m:General,r:Memory,t:Burstable" | split: "," -%}
+            {%- assign categories = "c:Compute,m:General,r:Memory,i:Storage,t:Burstable" | split: "," -%}
             {%- for c in categories -%}
             {%- assign kv = c | split: ":" %}
             <input type="checkbox" class="btn-check" name="category" value="{{ kv[0] }}" id="filter-category-{{ kv[0] }}" autocomplete="off">
@@ -97,7 +97,7 @@ Filtered and sorted client-side by initInstanceFamilies in sprinters.js.{% endco
         {%- assign nvme = f.sizes | map: "nvme" | sort -%}
         <tr class="instance-family collapsed" data-bs-toggle="collapse" data-bs-target="#sizes-{{ f.family }}" aria-expanded="false" aria-controls="sizes-{{ f.family }}" role="button"
             data-family="{{ f.family }}" data-category="{{ f.category }}" data-vendor="{{ f.vendor }}" data-vcpus="{{ f.vcpus[1] }}" data-ram="{{ f.ram[1] }}" data-nvme="{% if f.nvme %}{{ nvme.last }}{% else %}0{% endif %}" data-kvm="{{ f.kvm }}">
-            <td class="text-nowrap"><i class="bi bi-chevron-right instance-family-chevron text-secondary me-1"></i>{% case f.category %}{% when "c" %}{% assign category = "Compute-optimized" %}{% when "m" %}{% assign category = "General-purpose" %}{% when "r" %}{% assign category = "Memory-optimized" %}{% when "t" %}{% assign category = "Burstable" %}{% endcase -%}
+            <td class="text-nowrap"><i class="bi bi-chevron-right instance-family-chevron text-secondary me-1"></i>{% case f.category %}{% when "c" %}{% assign category = "Compute-optimized" %}{% when "m" %}{% assign category = "General-purpose" %}{% when "r" %}{% assign category = "Memory-optimized" %}{% when "i" %}{% assign category = "Storage-optimized" %}{% when "t" %}{% assign category = "Burstable" %}{% endcase -%}
                 <span class="instance-family-name instance-category-{{ f.category }}" title="{{ category }}">{{ f.family }}</span>{% if f.added %} {% include new.html since=f.added %}{% endif %}</td>
             <td class="text-nowrap">{% case f.vendor %}{% when "intel" %}Intel <span class="text-secondary">x64</span>{% when "amd" %}AMD <span class="text-secondary">x64</span>{% when "graviton" %}Graviton <span class="text-secondary">arm64</span>{% endcase %}</td>
             <td class="text-end">{{ f.vcpus[1] }}</td>

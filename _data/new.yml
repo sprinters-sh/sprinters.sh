@@ -1,4 +1,10 @@
 - date: "2027-01-02"
+  title: "46 more instance families"
+  href: "/docs/instances#types"
+  image: "/assets/new/2027-01-02-instance-families.png"
+  details: "Your jobs can now run on 46 more EC2 instance families, for a total of 1,020 instance types. Among them are the storage-optimized <code>i</code> families (such as <code>i7i</code> and <code>i8g</code>), with large local NVMe disks for big Docker builds, and variants of the <code>c</code>, <code>m</code> and <code>r</code> families with faster networking (such as <code>c8gn</code>), faster EBS volumes (such as <code>r8gb</code>), or faster CPUs (such as <code>m8azn</code>)."
+
+- date: "2027-01-02"
   title: "Faster, unlimited caches in S3"
   href: "/docs/cache"
   upgrade_required: true
