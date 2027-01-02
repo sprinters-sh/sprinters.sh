@@ -87,13 +87,15 @@ The download alone reached 806 to 845 MB/s from S3 on the larger and 459 to 485 
 
 {% include h3.html id="disk" text="Larger caches need a faster disk" %}
 
-With several GB, the disk becomes the bottleneck: a `gp3` volume only writes 125 MiB/s by default. Restoring a 4 GiB cache
-from S3 on an `m8a.2xlarge` took:
+With several GB, the disk becomes the bottleneck. By default, the [throughput of a `gp3` volume](/docs/temp#gp3-performance)
+depends on the size of the instance: on-demand, it is 200 MiB/s for `large`, 300 MiB/s for `xlarge` and 600 MiB/s from
+`2xlarge` upwards, and less on spot instances.
+Restoring a 4 GiB cache from S3 on an `m8a.2xlarge` took:
 
 | [Temp storage](/docs/temp) | Label | Time |
 +-|-|-+
-| `gp3` with the default performance | | 26s |
-| `gp3` with 600 MiB/s | `temp=gp3/32/3000/600` | 9s |
+| `gp3` with 125 MiB/s | `temp=gp3/32/3000/125` | 26s |
+| `gp3` with 600 MiB/s (on-demand default for this size) | `temp=gp3/32/3000/600` | 9s |
 | `zram` | `temp=zram/14` | 7s |
 {: .table }
 

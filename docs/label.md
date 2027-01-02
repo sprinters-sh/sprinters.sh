@@ -30,7 +30,7 @@ This default most closely matches GitHub-hosted runners, at a fraction of the pr
 You can adjust the [image](#image), the [AWS account](#account), the [AWS region/az/subnet](#placement),
 the [EC2 instance type](#instance-type), whether to use [spot instances](#spot),
 the [security group](#security-group),
-the performance of the [root volume](#root), the type, size and performance of the [temp storage](#temp),
+the type, size and performance of the [temp storage](#temp),
 where to keep the [caches](#cache) and whether to use [runner lifecycle events](#events)
 by adding or changing various parts to the label. All parts are separated by a colon (`:`) and may appear in any order.
 
@@ -251,44 +251,6 @@ To use a custom security group `sg-01234567890abcdef`, change the label to:
 {: .mb-1 }
 <div class="alert alert-info font-monospace p-0 mb-3 position-relative" role="alert">
     <pre class="mb-0 p-2 fs-7">runs-on: sprinters:aws:ubuntu-latest:<span class="fw-bold fst-italic text-warning">sg-01234567890abcdef</span></pre>
-</div>
-
----
-
-{% include h3.html id="root" text="Root Volume" %}
-You can adjust the performance of the [root volume](/docs/volumes) by appending a performance specification to the label.
-
-{% include h4.html text="Format" %}
-root=_volume-type_/_iops_/_throughput_
-
-{% include h4.html text="Default" %}
-`gp3` volume with `3000` IOPS and `150` MiB/s throughput.
-
-{% include h4.html text="Volume Type" %}
-
-Only `gp3` volumes are supported for now.
-
-{% include h4.html text="IOPS" %}
-
-Between `3000` and `80000` IOPS are supported, depending on the size of the volume.
-Use `max` for the maximum number of IOPS for the current volume size.
-
-{% include h4.html text="Throughput" %}
-
-Between `125` and `2000` MiB/s are supported, depending on the number of IOPS of the volume.
-Use `max` for the maximum throughput for the current number of IOPS.
-
-{% include h4.html text="Examples" %}
-To increase the root volume to `4000` IOPS and `1000` MiB/s throughput, change the label to:
-{: .mb-1 }
-<div class="alert alert-info font-monospace p-0 mb-3 position-relative" role="alert">
-    <pre class="mb-0 p-2 fs-7">runs-on: sprinters:aws:ubuntu-latest:<span class="fw-bold fst-italic text-warning">root=gp3/4000/1000</span></pre>
-</div>
-
-To increase the root volume to the maximum number of IOPS for its size and the maximum throughput for these IOPS, change the label to:
-{: .mb-1 }
-<div class="alert alert-info font-monospace p-0 mb-3 position-relative" role="alert">
-    <pre class="mb-0 p-2 fs-7">runs-on: sprinters:aws:ubuntu-latest:<span class="fw-bold fst-italic text-warning">root=gp3/max/max</span></pre>
 </div>
 
 ---

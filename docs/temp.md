@@ -99,6 +99,21 @@ If your utilization is low, you can safely reduce the size in your label to save
 
 {% include h4.html id="gp3-performance" text="Performance Tuning" %}
 
+By default, volumes have `3000` IOPS and a throughput that grows with the size of the instance. It is lower with
+[`spot=true`, `auto` or `rerun`](/docs/label#spot), as the same volume would make up more of the costs of a cheaper instance:
+
+| Instance size | On-demand | Spot |
+|-|-|-|
+| up to `medium` | `125` MiB/s | `125` MiB/s |
+| `large` | `200` MiB/s | `125` MiB/s |
+| `xlarge` | `300` MiB/s | `200` MiB/s |
+| `2xlarge` and larger | `600` MiB/s | `300` MiB/s |
+{: .table }
+
+AWS charges for the throughput above `125` MiB/s by the second, e.g. about $0.026 per hour for `600` MiB/s in `us-east-1`.
+Jobs that write a lot, like Docker builds, usually make up for it by finishing earlier.
+To save these costs for a job that hardly uses the disk, use `min` for the free minimum: `temp=gp3/10/min/min`.
+
 You can fine-tune your `gp3` performance and costs by specifying IOPS (between `3000` and `80000`) and throughput (between `125` and `2000` MiB/s).
 AWS allows up to 500 IOPS per GiB and 0.25 MiB/s per IOPS: a `16` GiB volume supports up to `8000` IOPS, which are enough for `2000` MiB/s.
 
@@ -109,11 +124,14 @@ For example, a `gp3` volume of `100` GiB with `4000` IOPS and 750 MiB/s throughp
 </div>
 
 Calculating the maximum supported IOPS and throughput is a little cumbersome as those limits depend on the volume size (for IOPS) and IOPS (for throughput).
-To simplify this you can also use `max` to instruct Sprinters to automatically calculate those for you:
+To simplify this you can also use `max` to instruct Sprinters to automatically calculate those for you, for IOPS, throughput or both:
 {: .mb-1 }
 <div class="alert alert-info font-monospace p-0 mb-3 position-relative" role="alert">
     <pre class="mb-0 p-2 fs-7">runs-on: sprinters:aws:ubuntu-latest:<span class="text-warning">temp=gp3/100/max/max</span></pre>
 </div>
+
+In the same way, `min` stands for the lowest and thus cheapest value. For IOPS, it is the lowest number that the throughput works with.
+For example, `temp=gp3/100/min/1000` gets the `4000` IOPS needed for `1000` MiB/s.
 
 
 {% include h3.html id="ephemeral" text="ephemeral" %}

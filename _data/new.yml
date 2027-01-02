@@ -1,4 +1,10 @@
 - date: "2027-01-02"
+  title: "Faster disks by default"
+  href: "/docs/temp#gp3-performance"
+  image: "/assets/new/2027-01-02-default-disk.png"
+  details: "The default EBS volume of your jobs now gets faster with the size of the instance: up to 200 MiB/s on <code>large</code>, 300 MiB/s on <code>xlarge</code> and 600 MiB/s on larger instances, instead of 125 MiB/s. On an <code>m8a.2xlarge</code>, a big Docker build takes 21% less time. AWS charges a little more for these volumes, about 5% of the price of the instance, which jobs that write a lot make up for by finishing earlier. That's why spot instances, which are much cheaper, get smaller increases: 200 MiB/s on <code>xlarge</code> and 300 MiB/s on larger ones."
+
+- date: "2027-01-02"
   title: "46 more instance families"
   href: "/docs/instances#types"
   image: "/assets/new/2027-01-02-instance-families.png"
@@ -236,7 +242,7 @@
 
 - date: "2025-03-02"
   title: "Adjustable root, swap and temp volume performance"
-  href: "/docs/label#root"
+  href: "/docs/label#temp"
   image: "/assets/new/2025-03-02-volume-performance.png"
   details: "In addition to configuring the size of the swap and temp volumes, you can now also configure the performance of the root, swap and temp volumes. High-performance volumes significantly reduce run times for I/O-bound jobs."
 
