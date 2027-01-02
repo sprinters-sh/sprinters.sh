@@ -1,3 +1,10 @@
+- date: "2027-01-02"
+  title: "Faster, unlimited caches in S3"
+  href: "/docs/cache"
+  upgrade_required: true
+  image: "/assets/new/2027-01-02-s3-cache.png"
+  details: "Add <code>cache=s3</code> to your label to keep the caches of your jobs, including Docker layers, in an S3 bucket in your own AWS account. They can be as large as you like, and your workflow steps stay the same. Outside of <code>us-east-1</code>, GitHub's cache is slow: in <code>eu-central-1</code>, for example, restoring a 1 GB cache now takes 2 instead of 22 seconds on an <code>m7i-flex.2xlarge</code>."
+
 - date: "2026-12-31"
   title: "Default AWS region"
   href: "/docs/aws-regions#default"

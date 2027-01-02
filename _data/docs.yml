@@ -4,6 +4,7 @@
 - path: "docs/images.md"
 - path: "docs/instances.md"
 - path: "docs/temp.md"
+- path: "docs/cache.md"
 - path: "docs/spot.md"
 - path: "docs/aws-accounts.md"
 - path: "docs/aws-regions.md"

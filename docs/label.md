@@ -30,8 +30,8 @@ This default most closely matches GitHub-hosted runners, at a fraction of the pr
 You can adjust the [image](#image), the [AWS account](#account), the [AWS region/az/subnet](#placement),
 the [EC2 instance type](#instance-type), whether to use [spot instances](#spot),
 the [security group](#security-group),
-the performance of the [root volume](#root), the type, size and performance of the [temp storage](#temp) and
-whether to use [runner lifecycle events](#events)
+the performance of the [root volume](#root), the type, size and performance of the [temp storage](#temp),
+where to keep the [caches](#cache) and whether to use [runner lifecycle events](#events)
 by adding or changing various parts to the label. All parts are separated by a colon (`:`) and may appear in any order.
 
 For example:
@@ -62,7 +62,7 @@ _image-name_
 | Image | Description |
 +-|-|-+
 | `ubuntu-26.04`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
-| `ubuntu-26.04-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
+| `ubuntu-26.04-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI, Docker and zstd |
 {: .table }
 
 Ubuntu 26.04 images require the [permissions to copy images](/docs/upgrades#image-copies) into your AWS account.
@@ -72,7 +72,7 @@ Ubuntu 26.04 images require the [permissions to copy images](/docs/upgrades#imag
 +-|-|-+
 | `ubuntu-latest`{: .text-nowrap } <br> `ubuntu-24.04`{: .text-nowrap } | Identical to the `ubuntu-24.04` one available for GitHub-hosted runners |
 | `ubuntu-24.04-slim`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners, minus Android, CodeQL, Haskell and Julia |
-| `ubuntu-24.04-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
+| `ubuntu-24.04-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI, Docker and zstd |
 {: .table }
 
 {% include h5.html text="Ubuntu 22.04" %}
@@ -86,7 +86,7 @@ Ubuntu 26.04 images require the [permissions to copy images](/docs/upgrades#imag
 | Image | Description |
 +-|-|-+
 | `ubuntu-26.04-arm`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
-| `ubuntu-26.04-arm-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
+| `ubuntu-26.04-arm-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI, Docker and zstd |
 {: .table }
 
 Ubuntu 26.04 images require the [permissions to copy images](/docs/upgrades#image-copies) into your AWS account.
@@ -95,7 +95,7 @@ Ubuntu 26.04 images require the [permissions to copy images](/docs/upgrades#imag
 | Image | Description |
 +-|-|-+
 | `ubuntu-24.04-arm`{: .text-nowrap } | Identical to the one available for GitHub-hosted runners |
-| `ubuntu-24.04-arm-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI and Docker |
+| `ubuntu-24.04-arm-minimal`{: .text-nowrap } | Minimal, fast-booting image containing only Git, Git LFS, the GitHub CLI, Docker and zstd |
 {: .table }
 
 {% include h5.html text="Ubuntu 22.04" %}
@@ -203,7 +203,7 @@ To set the instance type to `m7i.8xlarge`, change the label to:
 To save significant amounts of money at a slight risk of being interrupted, the instance can be launched as a [spot instance](/docs/spot).
 
 {% include h4.html text="Format" %}
-spot=_`auto|true|false`_
+spot=_`auto|true|false|rerun`_
 
 {% include h4.html text="Default" %}
 `false`
@@ -326,6 +326,27 @@ To use the instance's first ephemeral instance store volume (must have at least 
 {: .mb-1 }
 <div class="alert alert-info font-monospace p-0 mb-3 position-relative" role="alert">
     <pre class="mb-0 p-2 fs-7">runs-on: sprinters:aws:ubuntu-24.04-arm:m8gd.medium:<span class="fw-bold fst-italic text-warning">temp=ephemeral</span></pre>
+</div>
+
+---
+
+{% include h3.html id="cache" text="Cache" %}
+You can keep the [caches](/docs/cache) of your job in an S3 bucket in your AWS account.
+
+{% include h4.html text="Format" %}
+cache=_`github|s3`_
+
+{% include h4.html text="Default" %}
+`github`
+
+{% include h4.html text="Note" %}
+`s3` requires the [permissions for the S3 cache](/docs/upgrades#s3-cache). If S3 can't be used, the job uses GitHub's cache.
+
+{% include h4.html text="Example" %}
+To keep the caches in S3, change the label to:
+{: .mb-1 }
+<div class="alert alert-info font-monospace p-0 mb-3 position-relative" role="alert">
+    <pre class="mb-0 p-2 fs-7">runs-on: sprinters:aws:ubuntu-latest:<span class="fw-bold fst-italic text-warning">cache=s3</span></pre>
 </div>
 
 ---

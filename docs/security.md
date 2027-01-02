@@ -172,6 +172,30 @@ Sprinters strictly adheres to the principle of **least-privilege** and only requ
             <td><code>iam:PassRole</code></td>
             <td>Enable runner EC2 instances to use IAM instance profiles</td>
         </tr>
+        <tr>
+            <td><code>s3:CreateBucket</code></td>
+            <td>Create one bucket for the <a href="/docs/cache">caches</a> of your jobs in each region that needs it</td>
+        </tr>
+        <tr>
+            <td><code>s3:PutLifecycleConfiguration</code></td>
+            <td>Let S3 delete caches that are no longer used</td>
+        </tr>
+        <tr>
+            <td><code>s3:ListBucket</code></td>
+            <td>Find the caches of your jobs</td>
+        </tr>
+        <tr>
+            <td><code>s3:GetObject</code></td>
+            <td>Let your jobs restore their caches</td>
+        </tr>
+        <tr>
+            <td><code>s3:PutObject</code></td>
+            <td>Let your jobs save their caches</td>
+        </tr>
+        <tr>
+            <td><code>s3:AbortMultipartUpload</code></td>
+            <td>Clean up failed uploads</td>
+        </tr>
         </tbody>
     </table>
 </div>
@@ -180,6 +204,10 @@ Sprinters has:
 - **no login access to your EC2 instances**
 - **no access to the contents of your EBS volumes**
 - **no access to the contents of your EBS snapshots**
+- **no access to S3 buckets other than the ones for your [caches](/docs/cache#buckets)**
+
+The S3 permissions cover all caches in these buckets, but are only used for jobs with `cache=s3` in their [label](/docs/label#cache).
+Sprinters gives their runners temporary credentials, limited to the caches the job may use. The caches themselves never pass through Sprinters.
 
 {% include h4.html id="aws-data" text="Data in motion" %}
 Communication between Sprinters and AWS is fully encrypted with TLS 1.3.
@@ -215,6 +243,7 @@ The runner only
 - opens a long-lived outbound HTTPS connection to GitHub in order to receive job steps and send back execution logs.
 - {% include external-link.html text="publishes lifecycle events" href="https://github.com/sprinters-sh/sprinters-images/blob/main/images/common/publish-event.sh" %} to
 Sprinters to improve the handling of unexpected instance termination due spot capacity reclaim, underlying host issues, ...
+- with [`cache=s3`](/docs/cache), asks Sprinters for temporary credentials and transfers the caches of the job from and to S3.
 
 Communication between the runner and both GitHub and Sprinters is fully encrypted with TLS 1.3.
 

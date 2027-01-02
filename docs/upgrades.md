@@ -10,6 +10,51 @@ This only takes a minute and doesn't interrupt your jobs.
 {% include h2.html id="changes" text="Changes requiring upgrades" %}
 Here is the list of changes that require stack upgrades:
 
+{% include h3.html id="s3-cache" text="2027-01-02 S3 cache" %}
+
+Jobs can now keep their [caches in S3](/docs/cache), in a bucket in your own AWS account.
+
+For this, new [permissions](/docs/security#aws-permissions) are required, which only apply to buckets named `sprinters-<account-id>-*-an`:
+
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+        <tr class="table-active">
+            <th>Action</th>
+            <th>Usage</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td><code>s3:CreateBucket</code></td>
+            <td>Create one bucket for the <a href="/docs/cache">caches</a> of your jobs in each region that needs it</td>
+        </tr>
+        <tr>
+            <td><code>s3:PutLifecycleConfiguration</code></td>
+            <td>Let S3 delete caches that are no longer used</td>
+        </tr>
+        <tr>
+            <td><code>s3:ListBucket</code></td>
+            <td>Find the caches of your jobs</td>
+        </tr>
+        <tr>
+            <td><code>s3:GetObject</code></td>
+            <td>Let your jobs restore their caches</td>
+        </tr>
+        <tr>
+            <td><code>s3:PutObject</code></td>
+            <td>Let your jobs save their caches</td>
+        </tr>
+        <tr>
+            <td><code>s3:AbortMultipartUpload</code></td>
+            <td>Clean up failed uploads</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+Without them, jobs with `cache=s3` use GitHub's cache. Nothing changes for all other jobs.
+
 {% include h3.html id="image-copies" text="2026-12-18 Image copies" %}
 
 Previously Sprinters supported a limited number of AWS regions. In order to lift this limit and give you access to [all 

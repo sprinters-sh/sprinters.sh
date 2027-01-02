@@ -123,7 +123,7 @@ Without one, or with `ubuntu-latest`, jobs use `ubuntu-24.04`, until [they move 
 **The smaller the image, the faster the instance boots and the lower the EBS costs are.** We highly recommend the
 smallest variant that has what your jobs need:
 
-- **Minimal** images only contain Git, Git LFS, the GitHub CLI and Docker. They are ideal if your jobs set up their own
+- **Minimal** images only contain Git, Git LFS, the GitHub CLI, Docker and zstd. They are ideal if your jobs set up their own
   environment, by downloading their tools, installing `apt` packages or using actions like <code>actions/setup-<em>xyz</em></code>.
 - **Slim** images are identical to full ones, but without Android, CodeQL, Haskell and Julia.
 - **Full** images are identical to the ones on GitHub-hosted runners.
